@@ -38,3 +38,7 @@ The only parameter here is a bag of options:
 All functions mentioned here are called with two parameters:
 * `job.result` (for writer) or `job.error` (for dumper);
 * `job`.
+
+# Methods
+## `process (job)`
+Calls `stringify` and passes its result to [HttpRequestContext](HttpRequestContext)' `writeString` along with `{code, type, encoding}` options.
