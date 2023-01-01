@@ -66,3 +66,6 @@ Uses the `writer` to return an HTTP response based on `job.result`.
 
 ## `returnError (job)`
 Uses the `dumper` to return an HTTP response based on `job.error`. Schedules setting `job.error` to `undefined` by the end of handling the `error` event, so the caller can launch asynchronous `process ()` safely without `catch`ing possible errors that are already handled.
+
+## `process (http)`
+As in any `JobSource`, creates a new `Job` instance based on current context (here, `HttpRequestContext`), sets its event handlers and launches the execution. For `HttpJobSource`, those handlers include parsing http request and writing http response (for details, see above).
