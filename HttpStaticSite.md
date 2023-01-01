@@ -5,3 +5,29 @@ For URL matching directories, the `index` local filename is appended. For URL ma
 No caching, compression, security checks, rewrite rules, proxying, per location configuration etc. is implemented. Under heavy load, performance problems may arise.
 
 This is a simplest HTTP server designed for local development, testing and some demo purposes only.
+
+# Constructor
+
+```js
+const {HttpRouter, HttpStaticSite} = require ('doix-http')
+
+const sts = new HttpStaticSite ({
+    root: '~/my_site',
+//  index: 'index.html',
+}).on ('error', e => console.error (e))
+
+const router = new HttpRouter ({
+    listen: {port: 8000},
+//  server: ...
+})
+  .add (sts)
+
+router.listen ()
+```
+
+The only parameter here is the bag of options.
+
+## Options
+| Name | Description
+| ----------| - 
+| `root` | path to the directory to publish, like httpd's [`DocumentRoot`](https://httpd.apache.org/docs/current/mod/core.html#documentroot)
