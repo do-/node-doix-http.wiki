@@ -33,3 +33,8 @@ The only parameter here is the bag of options.
 | `root` | path to the directory to publish, like httpd's [`DocumentRoot`](https://httpd.apache.org/docs/current/mod/core.html#documentroot)
 | `index` | index file name (only one, constant), `'index.html'` by default, like httpd's [`DirectoryIndex`](https://httpd.apache.org/docs/current/mod/mod_dir.html#directoryindex)
 
+# Events
+## `error`
+Emitted with each erroneous response. 
+
+CAUTION: as node.js takes [special care](https://nodejs.org/docs/latest/api/events.html#error-events) on events named like this, not setting a handler here may take down the entire server.
