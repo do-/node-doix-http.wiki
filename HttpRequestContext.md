@@ -58,4 +58,4 @@ Otherwise, writes HTTP headers and sends the provided string as the `response` b
 | ----------| - | - 
 | `code` | `200` | the HTTP response status [code](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status) 
 | `type` | `text/plain` | 1st part of the [Content-Type](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Type) header value
-| `encoding` | `utf-8` | aka charset: 2nd part of the [Content-Type](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Type) header value
+| `encoding` | `utf-8` | aka charset: 2nd part of the [Content-Type](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Type) header value. Currently, only encodings [supported](https://nodejs.org/docs/latest/api/buffer.html#buffers-and-character-encodings) by Buffer are allowed.
