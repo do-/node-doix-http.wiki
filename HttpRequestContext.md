@@ -1,5 +1,7 @@
 `HttpRequestContext` is a container object holding a pair of HTTP [`request`](https://nodejs.org/docs/latest/api/http.html#http_class_http_clientrequest) and [`response`](https://nodejs.org/docs/latest/api/http.html#class-httpserverresponse) came together with the HTTP server's [`request` event](https://nodejs.org/docs/latest/api/http.html#event-request).
 
+It features some helper methods for reading request parameters and formatting the response.
+
 # Constructor
 Instances of this class are created by [HttpRouter](HttpRouter)s. To other piece of code should call this constructor.
 
