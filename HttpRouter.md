@@ -1,1 +1,25 @@
 `HttpRouter` is a `doix` [Router](https://github.com/do-/node-doix/wiki/Router) that listens to some [HTTP](https://developer.mozilla.org/en-US/docs/Web/HTTP) port, creates [HttpRequestContext](HttpRequestContext)s and forwards them to registered processors.
+
+# Constructor
+
+```js
+const {HttpRouter} = require ('doix-http')
+
+const router = new HttpRouter ({
+    listen: {port: 8000},
+//  server: ...
+})
+
+// add message processors here
+
+router.listen ()
+```
+
+The only parameter here is the bag of options.
+
+## Options
+| Name | Description
+| ----------| - 
+| `listen` | options for the [`listen()`](https://nodejs.org/docs/latest/api/net.html#serverlistenoptions-callback) method. At least, the `port` should be set.
+| `server` | options for the server [construstor](https://nodejs.org/docs/latest/api/net.html#netcreateserveroptions-connectionlistener). May be omitted.
+
