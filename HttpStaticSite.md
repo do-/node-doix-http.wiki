@@ -38,6 +38,6 @@ The only parameter here is the bag of options.
 
 # Events
 ## `error`
-Emitted with each erroneous response. 
+Emitted with each erroneous response. The payload here is the Error caught. In the current version, its `message` is always `"'Not found: ${path}"`.
 
 CAUTION: as node.js takes [special care](https://nodejs.org/docs/latest/api/events.html#error-events) on events named like this, not setting a handler here may take down the entire server.
