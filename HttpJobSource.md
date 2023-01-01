@@ -1,6 +1,8 @@
 `HttpJobSource` is a [JobSource](https://github.com/do-/node-doix/wiki/JobSource) that creates and launches jobs for each HTTP request caming from an [HttpRouter](HttpRouter).
 
-It is presumed to be configurable enough to be used as is in most cases, though some applications may need to subclass it.
+Each job produced have the original [HttpRequestContext](HttpRequestContext) injected as the `http` field, so business methods see it as `this.http` and can, for instance call, `this.http.response.setHeader (..., ...)` directly, though it's recommended to avoid such practice and, instead of that, use more high level API.
+
+`HttpJobSource` is presumed to be configurable enough to be used as is in most applications, it may be better to subclass it in some cases.
 
 ```js
 const svc1 = new HttpJobSource (app, {
@@ -51,3 +53,4 @@ The signature here is just like the [parent class](https://github.com/do-/node-d
 | `on` | a bag of event handlers (inherited)
 | `filter` | an `HttpRequestContext => Boolean` function detecting whether this JobSource must process the incoming message (or should it be considered by next processors registered with the HttpRouter)
 | `methods` | Array of [HTTP method](https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods) names. Requests with methods not in list are rejected with the [405 Method Not Allowed](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/405) error
+|`reader`| An [HttpParamReader](HttpParamReader) reader instance. Used to read parameters (`job.rq`) from `job.http.request`.
