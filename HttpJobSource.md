@@ -59,4 +59,10 @@ The signature here is just like the [parent class](https://github.com/do-/node-d
 
 # Methods
 ## `check (job)`
-Verifies the `job` prior to even trying to fetch any logical parameters. In the default implementation, only checks for `job.http.request.method` to be in the `methods` list, otherwise throws an error with `{statusCode: 405}`.
+Verifies the `job` prior to even trying to fetch any logical parameters. In the default implementation, only checks for `job.http.request.method` to be in the `methods` list, otherwise throws an error with `{statusCode: 405}`. May be altered to perform some additional transport (but not business) level security checks.
+
+## `returnResponse (job)`
+Uses the `writer` to return an HTTP response based on `job.result`.
+
+## `returnError (job)`
+Uses the `dumper` to return an HTTP response based on `job.error`. Schedules setting `job.error` to `undefined` by the end of handling the `error` event, so the caller can launch asynchronous `process ()` safely without `catch`ing possible errors already handled.
