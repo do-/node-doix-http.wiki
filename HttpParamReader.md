@@ -24,3 +24,11 @@ The only parameter here is a bag of options:
 | `from.searchParams` | `Boolean` | whether to parse the URL query string
 | `from.bodyString` | `String => Object` | how to read the HTTP request body (if any)
 | `merger`| [ObjectMerger](ObjectMerger) | custom tool for merging together data read from different parts of the request |
+
+# Methods
+
+Normally, no method described below should be called directly. [HttpJobSource](HttpJobSource) calls `process ()`, it invokes all other.
+
+## `readSearchParams (job)`
+
+Parses `job.http.request.url` search parameters and stores the obtained key-value pairs in `job.rq`.
