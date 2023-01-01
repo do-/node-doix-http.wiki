@@ -1,0 +1,1 @@
+`HttpRequestContext` is a container object holding a pair of HTTP [`request`](https://nodejs.org/docs/latest/api/http.html#http_class_http_clientrequest) and [`response`](https://nodejs.org/docs/latest/api/http.html#class-httpserverresponse) came together with the HTTP server's [`request` event](https://nodejs.org/docs/latest/api/http.html#event-request).
