@@ -27,7 +27,7 @@ const svc1 = new HttpJobSource (app, {
 	}),
 
 	dumper: new HttpResultWriter ({
-		code: 500,
+		code:  err => err.statusCode || 500,
 		type: 'application/json',
 		stringify: (err, job) => JSON.stringify ({
 			success: false, 
