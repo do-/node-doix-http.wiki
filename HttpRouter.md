@@ -1,1 +1,1 @@
-`HttpRouter` is a `doix` [Router](https://github.com/do-/node-doix/wiki/Router) that listens to some [HTTP](https://developer.mozilla.org/en-US/docs/Web/HTTP) port and forwards incoming requests to registered processors.
+`HttpRouter` is a `doix` [Router](https://github.com/do-/node-doix/wiki/Router) that listens to some [HTTP](https://developer.mozilla.org/en-US/docs/Web/HTTP) port, creates [HttpRequestContext](HttpRequestContext)s and forwards them to registered processors.
