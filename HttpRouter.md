@@ -23,3 +23,6 @@ The only parameter here is the bag of options.
 | `listen` | options for the [`listen()`](https://nodejs.org/docs/latest/api/net.html#serverlistenoptions-callback) method. At least, the `port` should be set.
 | `server` | options for the server [construstor](https://nodejs.org/docs/latest/api/net.html#netcreateserveroptions-connectionlistener). May be omitted.
 
+# Methods
+## `listen ()`
+Starts listening to incoming requests. For each of them, creates a [HttpRequestContext](HttpRequestContext) and feeds it to the first matching processor, following the basic [Router](https://github.com/do-/node-doix/wiki/Router) logic.
