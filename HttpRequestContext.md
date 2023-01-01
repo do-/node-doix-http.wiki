@@ -19,4 +19,4 @@ Currently, only the `utf-8` encoding is supported.
 
 This method can be called only once per instance: it doesn't store the content read, so, second time it must fail on an attempt to read from a closed stream.
 
-It doesn't checks for `request.method`, so it's the caller's responsibility to never use it with GET, HEAD etc. requests. 
+It doesn't check for `request.method`, so it's the caller's responsibility to never use it with GET, HEAD etc. requests. 
