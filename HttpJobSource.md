@@ -56,3 +56,7 @@ The signature here is just like the [parent class](https://github.com/do-/node-d
 |`reader`| An [HttpParamReader](HttpParamReader) instance. Used to read logical business method parameters (`job.rq`) from the physical `job.http.request`.
 |`writer`| An [HttpResultWriter](HttpResultWriter) instance. Used to write logical business method result (`job.result`) into the  physical `job.http.response`.
 |`dumper`| Another (or maybe the same) [HttpResultWriter](HttpResultWriter) instance. Used to write (`job.error`) caught into  `job.http.response`.
+
+# Methods
+## `check (job)`
+Verifies the `job` prior to even trying to fetch any logical parameters. In the default implementation, only checks for `job.http.request.method` to be in the `methods` list, otherwise throws an error with `{statusCode: 405}`.
