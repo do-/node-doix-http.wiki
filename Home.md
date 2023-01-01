@@ -1,5 +1,6 @@
 * [HttpJobSource](HttpJobSource)
   * [HttpParamReader](HttpParamReader)
+  * [HttpResultWriter](HttpResultWriter)
 * [HttpRouter](HttpRouter)
   * [HttpRequestContext](HttpRequestContext)
 * [HttpStaticSite](HttpStaticSite)
