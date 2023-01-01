@@ -1,6 +1,6 @@
 `HttpJobSource` is a [JobSource](https://github.com/do-/node-doix/wiki/JobSource) that creates and launches jobs for each HTTP request caming from an [HttpRouter](HttpRouter).
 
-Each job produced have the original [HttpRequestContext](HttpRequestContext) injected as the `http` field, so business methods see it as `this.http` and can, for instance call, `this.http.response.setHeader (..., ...)` directly, though it's recommended to avoid such practice and, instead of that, use more high level API.
+Each job produced have the original [HttpRequestContext](HttpRequestContext) injected as the `http` field, so business methods see it as `this.http` and can, for instance call, `this.http.response.setHeader (..., ...)` directly, though it's recommended to avoid such practice and to use, instead of that, the high level API described here.
 
 `HttpJobSource` is presumed to be configurable enough to be used as is in most applications, it may be better to subclass it in some cases.
 
