@@ -14,7 +14,10 @@ const {HttpRouter, HttpStaticSite} = require ('doix-http')
 const sts = new HttpStaticSite ({
     root: '~/my_site',
 //  index: 'index.html',
-}).on ('error', e => console.error (e))
+}).on (
+  'error', // be SURE to set something here
+  e => console.error (e)
+) 
 
 const router = new HttpRouter ({
     listen: {port: 8000},
