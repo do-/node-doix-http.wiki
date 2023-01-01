@@ -9,7 +9,8 @@ Normally, it must be used as [HttpJobSource](HttpJobSource)'s `reader` option:
 		from: {
 			searchParams: true,
 			bodyString: s => JSON.parse (s),
-		}
+		},
+             // merger: ...
 	})
     //...
     })
