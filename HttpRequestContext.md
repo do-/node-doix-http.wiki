@@ -16,3 +16,7 @@ Instances of this class are created by [HttpRouter](HttpRouter)s. To other piece
 This asynchronous method reads the `request` body and returns it as a `String`.
 
 Currently, only the `utf-8` encoding is supported.
+
+This method can be called only once per instance: it doesn't store the content read, so, second time it must fail on an attempt to read from a closed stream.
+
+It doesn't checks for `request.method`, so it's the caller's responsibility to never use it with GET, HEAD etc. requests. 
