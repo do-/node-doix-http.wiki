@@ -32,3 +32,13 @@ Normally, no method described below should be called directly. [HttpJobSource](H
 ## `readSearchParams (job)`
 
 Parses `job.http.request.url` search parameters and stores the obtained key-value pairs in `job.rq`.
+
+## `toReadBodyAsString (job)`
+
+This asynchronous method fetches the request body with `job.http.getBodyAsString ()`, parses it with `from.bodyString` function and merges the result into `job.rq`.
+
+## `process (job)`
+
+If `from.searchParams` is `true`, invokes `readSearchParams (job)` to scan query parameters immediately.
+
+If `from.bodyString` is set, registers `toReadBodyAsString (job)` to be called on the job's `start`.
