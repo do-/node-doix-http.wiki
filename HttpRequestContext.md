@@ -32,3 +32,17 @@ Otherwise, writes HTTP headers and sends the provided [`readable`](https://nodej
 | ----------| - | - 
 | `code` | `200` | the HTTP response status [code](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status) 
 | `type` | `application/octet-stream` | the [Content-Type](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Type) header value
+
+## `writeBuffer (buffer, options)`
+
+If response headers are already [sent](https://nodejs.org/docs/latest/api/http.html#responseheaderssent), does nothing.
+
+Otherwise, writes HTTP headers and sends the provided [`buffer`](https://nodejs.org/docs/latest/api/buffer.html) stream as the `response` body.
+
+This method mostly forwards its arguments to `writeStream`, but also sets the [Content-Length](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Length) header.
+
+### Options
+| Name | Default | Description
+| ----------| - | - 
+| `code` | `200` | the HTTP response status [code](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status) 
+| `type` | `application/octet-stream` | the [Content-Type](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Type) header value
