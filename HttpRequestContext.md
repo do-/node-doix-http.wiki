@@ -46,3 +46,16 @@ This method mostly forwards its arguments to `writeStream`, but also sets the [C
 | ----------| - | - 
 | `code` | `200` | the HTTP response status [code](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status) 
 | `type` | `application/octet-stream` | the [Content-Type](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Type) header value
+
+## `writeString (string, options)`
+
+If response headers are already [sent](https://nodejs.org/docs/latest/api/http.html#responseheaderssent), does nothing.
+
+Otherwise, writes HTTP headers and sends the provided string as the `response` body.
+
+### Options
+| Name | Default | Description
+| ----------| - | - 
+| `code` | `200` | the HTTP response status [code](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status) 
+| `type` | `text/plain` | 1st part of the [Content-Type](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Type) header value
+| `encoding` | `utf-8` | aka charset: 2nd part of the [Content-Type](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Type) header value
