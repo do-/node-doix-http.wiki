@@ -4,7 +4,7 @@ Each job produced have the original [HttpRequestContext](HttpRequestContext) inj
 
 When some HTTP specific is absolutely necessary, application developers are encouraged to format non-standard responses with the [`http-errors`](https://www.npmjs.com/package/http-errors) library or, at least, to follow its naming conventions (the `statusCode` property etc.)
 
-`HttpJobSource` is presumed to be configurable enough to be used as is in most applications, still it may be better to subclass it in some cases.
+`HttpJobSource` is presumed to be configurable enough to be used as is in most applications, but it may be better to subclass it in some cases. Still, in such conditions it always worth to first consider subclassing `HttpParamReader` and/or `HttpResultWriter`, leaving `HttpJobSource` intact.
 
 ```js
 const svc1 = new HttpJobSource (app, {
