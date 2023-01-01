@@ -25,7 +25,7 @@ It doesn't check for `request.method`, so it's the caller's responsibility to ne
 
 If response headers are already [sent](https://nodejs.org/docs/latest/api/http.html#responseheaderssent), does nothing.
 
-Otherwise, writes HTTP headers and sends the provided `readable` as the `response` body.
+Otherwise, writes HTTP headers and sends the provided [`readable`](https://nodejs.org/docs/latest/api/stream.html#readable-streams) stream as the `response` body.
 
 ### Options
 | Name | Default | Description
