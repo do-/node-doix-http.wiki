@@ -20,3 +20,15 @@ Currently, only the `utf-8` encoding is supported.
 This method can be called only once per instance: it doesn't store the content read, so, second time it must fail on an attempt to read from a closed stream.
 
 It doesn't check for `request.method`, so it's the caller's responsibility to never use it with GET, HEAD etc. requests. 
+
+## `writeStream (readable, options)`
+
+If response headers are already [sent](https://nodejs.org/docs/latest/api/http.html#responseheaderssent), does nothing.
+
+Otherwise, writes HTTP headers and sends the provided `readable` as the `response` body.
+
+### Options
+| Name | Default | Description
+| ----------| - | - 
+| `code` | `200` | the HTTP response status [code](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status) 
+| `type` | `application/octet-stream` | the [Content-Type](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Type) header value
