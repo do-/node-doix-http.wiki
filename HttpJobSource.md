@@ -42,3 +42,12 @@ const svc1 = new HttpJobSource (app, {
 
 })
 ```
+# Constructor
+The signature here is just like the [parent class](https://github.com/do-/node-doix/wiki/JobSource). Only some specific option added, see below.
+
+## Options
+| Name | Description
+| ---- | -- |
+| `on` | a bag of event handlers (inherited)
+| `filter` | an `HttpRequestContext => Boolean` function detecting whether this JobSource must process the incoming message (or should it be considered by next processors registered with the HttpRouter)
+| `methods` | Array of [HTTP method](https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods) names. Requests with methods not in list are rejected with the [405 Method Not Allowed](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/405) error
