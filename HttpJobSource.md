@@ -53,4 +53,4 @@ The signature here is just like the [parent class](https://github.com/do-/node-d
 | `on` | a bag of event handlers (inherited)
 | `filter` | an `HttpRequestContext => Boolean` function detecting whether this JobSource must process the incoming message (or should it be considered by next processors registered with the HttpRouter)
 | `methods` | Array of [HTTP method](https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods) names. Requests with methods not in list are rejected with the [405 Method Not Allowed](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/405) error
-|`reader`| An [HttpParamReader](HttpParamReader) reader instance. Used to read parameters (`job.rq`) from `job.http.request`.
+|`reader`| An [HttpParamReader](HttpParamReader) reader instance. Used to read logical business method parameters (`job.rq`) from physical `job.http.request`.
