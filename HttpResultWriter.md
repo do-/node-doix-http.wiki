@@ -25,3 +25,16 @@ Normally, it must be used as [HttpJobSource](HttpJobSource)'s `writer` and `dump
     //...
     })
 ```
+# Constructor
+The only parameter here is a bag of options:
+## Options
+| Name | Type | Description
+| ---- | -- | -- |
+| `code` | `String` or `Function` | the HTTP response status [code](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status) 
+| `type` | `String` or `Function` | 1st part of the [Content-Type](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Type) header value
+| `encoding` | `String` or `Function` | aka charset: 2nd part of the [Content-Type](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Type) header value. Currently, only encodings [supported](https://nodejs.org/docs/latest/api/buffer.html#buffers-and-character-encodings) by Buffer are allowed. `'utf-8'` by default
+| `stringify` | `Function` | value to String transformer
+
+All functions mentioned here are called with two parameters:
+* `job.result` (for writer) or `job.error` (for dumper);
+* `job`.
