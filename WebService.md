@@ -1,13 +1,13 @@
-`HttpJobSource` is a [JobSource](https://github.com/do-/node-doix/wiki/JobSource) that creates and launches jobs for each HTTP request caming from an [HttpRouter](HttpRouter).
+`WebService` is a [JobSource](https://github.com/do-/node-doix/wiki/JobSource) that creates and launches jobs for each HTTP request caming from an [HttpRouter](HttpRouter).
 
 Each job produced have the original [HttpRequestContext](HttpRequestContext) injected as the `http` field, so business methods see it as `this.http` and can, for instance call, `this.http.response.setHeader (..., ...)` directly, though it's recommended to avoid such practice and to use, instead of that, the high level API described here.
 
 When some HTTP specific is absolutely necessary, application developers are encouraged to format non-standard responses with the [`http-errors`](https://www.npmjs.com/package/http-errors) library or, at least, to follow its naming conventions (the `statusCode` property etc.)
 
-`HttpJobSource` is presumed to be configurable enough to be used as is in most applications, but it may be better to subclass it in some cases. Still, in such conditions it always worth to first consider subclassing `HttpParamReader` and/or `HttpResultWriter`, leaving `HttpJobSource` intact.
+`WebService` is presumed to be configurable enough to be used as is in most applications, but it may be better to subclass it in some cases. Still, in such conditions it always worth to first consider subclassing `HttpParamReader` and/or `HttpResultWriter`, leaving `WebService` intact.
 
 ```js
-const svc1 = new HttpJobSource (app, {
+const svc1 = new WebService (app, {
 
         location: '/_back/',
 // OR	test: ({request: {url}}) => url.indexOf ('/_back/?') === 0,
@@ -72,4 +72,4 @@ Uses the `writer` to return an HTTP response based on `job.result`.
 Uses the `dumper` to return an HTTP response based on `job.error`. Schedules setting `job.error` to `undefined` by the end of handling the `error` event, so the caller can launch asynchronous `process ()` safely without `catch`ing possible errors that are already handled.
 
 ## `process (http)`
-As in any `JobSource`, creates a new `Job` instance based on current context (here, `HttpRequestContext`), sets its event handlers and launches the execution. For `HttpJobSource`, those handlers include parsing http request and writing http response (for details, see above).
+As in any `JobSource`, creates a new `Job` instance based on current context (here, `HttpRequestContext`), sets its event handlers and launches the execution. For `WebService`, those handlers include parsing http request and writing http response (for details, see above).
