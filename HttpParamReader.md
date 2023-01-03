@@ -1,9 +1,9 @@
 `HttpParamReader` is a helper object for filling up [Job](https://github.com/do-/node-doix/wiki/Job) `rq` property with parameter values read from an HTTP request.
 
-Normally, it must be used as [HttpJobSource](HttpJobSource)'s `reader` option:
+Normally, it must be used as [WebService](WebService)'s `reader` option:
 
 ```js
-    new HttpJobSource (app, {
+    new WebService (app, {
     //...
 	reader: new HttpParamReader ({
 		from: {
@@ -27,7 +27,7 @@ The only parameter here is a bag of options:
 
 # Methods
 
-Normally, no method described below should be called directly. [HttpJobSource](HttpJobSource) calls `process ()`, it invokes all other.
+Normally, no method described below should be called directly. [WebService](WebService) calls `process ()`, it invokes all other.
 
 ## `readSearchParams (job)`
 
