@@ -9,7 +9,8 @@ When some HTTP specific is absolutely necessary, application developers are enco
 ```js
 const svc1 = new HttpJobSource (app, {
 
-	test: ({request: {url}}) => url.indexOf ('/_back/?') === 0,
+        location: '/_back/',
+// OR	test: ({request: {url}}) => url.indexOf ('/_back/?') === 0,
 
 	methods: ['POST'],
 	
@@ -53,7 +54,8 @@ The signature here is just like the [parent class](https://github.com/do-/node-d
 | Name | Description
 | ---- | -- |
 | `on` | a bag of event handlers (inherited)
-| `filter` | an `HttpRequestContext => Boolean` function detecting whether this JobSource must process the incoming message (or should it be considered by next processors registered with the HttpRouter)
+| `location` | common prefix to URLs of all requests processed, like Apache httpd's [<Location> directive](https://httpd.apache.org/docs/current/mod/core.html#location). Cannot be set with `filter`.
+| `filter` | an `HttpRequestContext => Boolean` general function detecting whether this JobSource must process the incoming message (normally, `location` should be set)
 | `methods` | Array of [HTTP method](https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods) names. Requests with methods not in list are rejected with the [405 Method Not Allowed](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/405) error
 |`reader`| An [HttpParamReader](HttpParamReader) instance. Used to read logical business method parameters (`job.rq`) from the physical `job.http.request`.
 |`writer`| An [HttpResultWriter](HttpResultWriter) instance. Used to write logical business method result (`job.result`) into the  physical `job.http.response`.
