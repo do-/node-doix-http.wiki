@@ -1,9 +1,9 @@
 `HttpResultWriter` is a helper object for formatting [Job](https://github.com/do-/node-doix/wiki/Job)'s business method result as an HTTP response.
 
-Normally, it must be used as [HttpJobSource](HttpJobSource)'s `writer` and `dumper` options:
+Normally, it must be used as [WebService](WebService)'s `writer` and `dumper` options:
 
 ```js
-    new HttpJobSource (app, {
+    new WebService (app, {
     //...
 	writer: new HttpResultWriter ({
 		type: 'application/json',
