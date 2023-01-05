@@ -21,6 +21,7 @@ The only parameter here is the bag of options.
 | ----------| - 
 | `listen` | options for the [`listen()`](https://nodejs.org/docs/latest/api/net.html#serverlistenoptions-callback) method. At least, the `port` should be set.
 | `server` | options for the server [construstor](https://nodejs.org/docs/latest/api/net.html#netcreateserveroptions-connectionlistener). May be omitted.
+| `logger` | a [winston](https://github.com/winstonjs/winston) compatible logger. [ConsoleLogger](https://github.com/do-/node-doix/wiki/ConsoleLogger) is acceptable.
 
 # Methods
 ## `listen ()`
