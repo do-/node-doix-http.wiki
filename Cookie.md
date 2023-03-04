@@ -1,4 +1,4 @@
-`Cookie` is a helper class representing a single [HTTP Cookie](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Cookie).
+`Cookie` is a helper class representing a single [HTTP Cookie](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Cookie) through multiple HTTP requests and responses regardless of all other headers, including different cookies.
 
 This piece of code is not directly related to the rest of the `doix` API and is considered as a boilerplate to implement cookie based session lifecycles with different state storage mechanisms.
 
