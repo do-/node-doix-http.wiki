@@ -18,6 +18,6 @@ Returns the raw string value of a cookie with `this.name` from a given HTTP[S] [
 ## `setRaw (response, value)`
 Sets the given raw string value for a cookie with `this.name` in a given [response](https://nodejs.org/docs/latest/api/http.html#class-httpserverresponse). 
 
-The [`httpOnly`](https://owasp.org/www-community/HttpOnly) option is always set. 
+The [`HttpOnly`](https://owasp.org/www-community/HttpOnly) flag is always set. 
 
 As of this writing, `this.ttl` is not used, so, `setRaw` sets only browser session cookies. The `ttl` option is reserved to be used elsewhere.
