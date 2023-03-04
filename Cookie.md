@@ -13,4 +13,4 @@ The only parameter is the bag of options, to be copied to eponymous instance pro
 
 # Methods
 ## `getRaw (request)`
-Returns the raw value of a cookie with `this.name` from a given HTTP[S] [reguest](https://nodejs.org/docs/latest/api/http.html#class-httpclientrequest).
+Returns the raw string value of a cookie with `this.name` from a given HTTP[S] [request](https://nodejs.org/docs/latest/api/http.html#class-httpclientrequest). May return `null` or `''`.
