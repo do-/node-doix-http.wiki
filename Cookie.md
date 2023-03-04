@@ -1,3 +1,12 @@
 `Cookie` is a helper class representing a single [HTTP Cookie](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Cookie).
 
 This piece of code is not directly related to the rest of the `doix` API and is considered as a boilerplate to implement cookie based session lifecycles with different state storage mechanisms.
+
+# Constructor
+The only parameter is the bag of options, to be copied to eponymous instance properties.
+
+## Options (==properties)
+| Name | Default | Description
+| ---- | -- | -- |
+| `name` | `'sid'` | name of the cookie
+| `ttl` | 30 | time to live, in minutes
