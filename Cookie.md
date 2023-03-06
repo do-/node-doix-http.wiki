@@ -9,7 +9,7 @@ The only parameter is the bag of options, to be copied to eponymous instance pro
 | Name | Default | Description | Note
 | ---- | -- | -- | -- |
 | `name` | `'sid'` | name of the cookie |
-| `ttl` | 30 | time to live, in minutes | don't affect the output, see `setRaw`
+| `ttl` | 60 | time to live, in minutes | don't affect the output, see `setRaw`
 
 # Methods
 ## `getRaw (request)`
