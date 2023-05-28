@@ -28,4 +28,4 @@ The only parameter here is the bag of options.
 Starts listening to incoming requests. For each of them, creates an [HttpRequestContext](HttpRequestContext) and feeds it to the first matching processor, following the basic [Router](https://github.com/do-/node-doix/wiki/Router) logic.
 
 ## `close ()`
-Stops listening to incoming requests.
+Tis asynchronous method makes the router stop listening to incoming requests.
