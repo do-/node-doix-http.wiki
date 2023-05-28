@@ -23,6 +23,12 @@ The only parameter here is the bag of options.
 | `server` | options for the server [construstor](https://nodejs.org/docs/latest/api/net.html#netcreateserveroptions-connectionlistener). May be omitted.
 | `logger` | a [winston](https://github.com/winstonjs/winston) compatible logger. [ConsoleLogger](https://github.com/do-/node-doix/wiki/ConsoleLogger) is acceptable.
 
+## Events
+| Name | Description
+| ----------| - 
+| `start` | emitted at the end of the `listen ()` method
+| `close` | emitted at the end of the `close ()` method
+
 # Methods
 ## `listen ()`
 Starts listening to incoming requests. For each of them, creates an [HttpRequestContext](HttpRequestContext) and feeds it to the first matching processor, following the basic [Router](https://github.com/do-/node-doix/wiki/Router) logic.
