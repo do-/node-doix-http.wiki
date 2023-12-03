@@ -27,7 +27,7 @@ The only parameter here is the bag of options.
 | Name | Description
 | ----------| - 
 | `start` | emitted at the end of the `listen ()` method
-| `close` | emitted at the end of the `close ()` method
+| `finish` | emitted at the end of the `close ()` method
 
 # Methods
 ## `listen ()`
