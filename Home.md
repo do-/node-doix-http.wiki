@@ -1,6 +1,6 @@
 * [HttpRouter](HttpRouter)
   * [HttpRequestContext](HttpRequestContext)
-  * [HttpRouterEventLogger](HttpRouterEventLogger)
+  * [HttpRouterLifeCycleTracker](HttpRouterLifeCycleTracker)
 * [HttpStaticSite](HttpStaticSite)
 * [WebService](WebService)
   * [HttpParamReader](HttpParamReader)
