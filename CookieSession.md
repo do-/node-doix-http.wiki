@@ -31,3 +31,6 @@ This asynchronous method stores the `user` information into the store `db` by th
 
 ### `getUserBySessionId (id, db)`
 This asynchronous method fetches the user information from the store `db` by the session `id`.
+
+### `finishSession (id, db)`
+This asynchronous method deletes everything related to the session `id` from the store `db`.
