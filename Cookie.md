@@ -1,6 +1,6 @@
 `Cookie` is a helper class representing a single [HTTP Cookie](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Cookie) through multiple HTTP requests and responses regardless of all other headers, including different cookies.
 
-This piece of code is not directly related to the rest of the `doix` API and is considered as a boilerplate to implement cookie based session lifecycles with various state storage mechanisms: such as [doix-http-cookie-redis](https://github.com/do-/node-doix-http-cookie-redis).
+This piece of code is the ancestor class for [CookieSession](CookieSession), though it may be used to manipulate HTTP cookies for tasks other than session support.
 
 # Constructor
 The only parameter is the bag of options, to be copied to eponymous instance properties.
