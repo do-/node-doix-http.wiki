@@ -12,11 +12,16 @@ The only parameter is the bag of options, to be copied to eponymous instance pro
 ## `getDb (job)`
 This abstract method must fetch from the given `job` what is supposed to be the storage of actual sessions: normally, a connection to some database. By default, does nothing and may be left so (if the user information is completely contained by the cookie value).
 
-## `getNewSessionId (job)`
-This asynchronous method generates the new session ID for a given `job` (provided that the incoming HTTP request don't have one, but the response must belong to a session). Defaults to [crypto.randomUUID ()](https://nodejs.org/docs/latest/api/crypto.html#cryptorandomuuidoptions).
-
 ## `setSessionId (id, job)`
 This asynchronous method set the session ID to the [job](https://github.com/do-/node-doix/wiki/Job) instance.
 
 ## `getIncomingSessionId (job)`
 This asynchronous method fetches the (previously set) session ID from the [job](https://github.com/do-/node-doix/wiki/Job) instance.
+
+## `getNewSessionId (job)`
+This asynchronous method generates the new session ID for a given `job` (provided that the incoming HTTP request don't have one, but the response must belong to a session). Defaults to [crypto.randomUUID ()](https://nodejs.org/docs/latest/api/crypto.html#cryptorandomuuidoptions).
+
+## `getOutgoingSessionId (job)`
+This asynchronous method fetches the session ID to be set in the [job](https://github.com/do-/node-doix/wiki/Job).http.response.headers. In the default implementation, this is `getIncomingSessionId` or `getNewSessionId` when the former is undefined.
+
+
