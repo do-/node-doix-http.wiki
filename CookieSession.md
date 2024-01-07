@@ -9,6 +9,12 @@
 The only parameter is the bag of options, to be copied to eponymous instance properties. To be defined in subclasses. See also the [superclass options](https://github.com/do-/node-doix-http/wiki/Cookie#options-properties).
 
 # Methods
+## Workflow integration
+### `plugInto (ws)`
+This method sets the `CookieSession` instance as a session provider for the given [WebService](https://github.com/do-/node-doix-http/wiki/WebService) by adding listeners to its events:
+* `readRequest` at `'start'`;
+* `writeResponse` at `'end'`.
+
 ## HTTP protocol interaction
 ### `readRequest (job)`
 This asynchronous method sets `job.user` based on `job.http.request.headers ['Cookie']` and the store.
