@@ -8,3 +8,6 @@
 # Constructor
 The only parameter is the bag of options, to be copied to eponymous instance properties. To be defined in subclasses. See also the [superclass options](https://github.com/do-/node-doix-http/wiki/Cookie#options-properties).
 
+# Methods
+## `getDb (job)`
+This abstract method must fetch from the given `job` what is supposed to be the storage of actual sessions: normally, a connection to some database. By default, does nothing and may be left so (if the user information is completely contained by the cookie value).
