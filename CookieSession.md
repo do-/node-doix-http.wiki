@@ -14,3 +14,6 @@ This abstract method must fetch from the given `job` what is supposed to be the 
 
 ## `getNewSessionId (job)`
 This asynchronous method generates the new session ID for a given `job` (provided that the incoming HTTP request don't have one, but the response must belong to a session). Defaults to [crypto.randomUUID ()](https://nodejs.org/docs/latest/api/crypto.html#cryptorandomuuidoptions).
+
+## `getIncomingSessionId (job)`
+This asynchronous fetches the (previously set) session ID from the `job` instance.
