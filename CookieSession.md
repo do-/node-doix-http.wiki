@@ -15,5 +15,8 @@ This abstract method must fetch from the given `job` what is supposed to be the 
 ## `getNewSessionId (job)`
 This asynchronous method generates the new session ID for a given `job` (provided that the incoming HTTP request don't have one, but the response must belong to a session). Defaults to [crypto.randomUUID ()](https://nodejs.org/docs/latest/api/crypto.html#cryptorandomuuidoptions).
 
+## `setSessionId (id, job)`
+This asynchronous method set the session ID to the [job](https://github.com/do-/node-doix/wiki/Job) instance.
+
 ## `getIncomingSessionId (job)`
-This asynchronous fetches the (previously set) session ID from the `job` instance.
+This asynchronous method fetches the (previously set) session ID from the [job](https://github.com/do-/node-doix/wiki/Job) instance.
