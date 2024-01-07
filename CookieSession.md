@@ -11,3 +11,6 @@ The only parameter is the bag of options, to be copied to eponymous instance pro
 # Methods
 ## `getDb (job)`
 This abstract method must fetch from the given `job` what is supposed to be the storage of actual sessions: normally, a connection to some database. By default, does nothing and may be left so (if the user information is completely contained by the cookie value).
+
+## async getNewSessionId (job)
+This asynchronous method generates the new session ID for a given `job` (provided that the incoming HTTP request don't have one, but the response must belong to a session). Defaults to [crypto.randomUUID ()](https://nodejs.org/docs/latest/api/crypto.html#cryptorandomuuidoptions).
