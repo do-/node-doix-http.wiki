@@ -6,3 +6,4 @@
   * [HttpParamReader](HttpParamReader)
   * [HttpResultWriter](HttpResultWriter)
 * [Cookie](Cookie)
+  * [CookieSession](CookieSession)
