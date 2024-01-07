@@ -9,6 +9,21 @@
 The only parameter is the bag of options, to be copied to eponymous instance properties. To be defined in subclasses. See also the [superclass options](https://github.com/do-/node-doix-http/wiki/Cookie#options-properties).
 
 # Methods
+## HTTP protocol interaction
+### `readRequest (job)`
+This asynchronous method sets `job.user` based on `job.http.request.headers ['Cookie']` and the store.
+
+### `writeResponse (job)`
+This asynchronous method routes to:
+* `writeAnonResponse` for an empty `job.user`;
+* `writeAuthResponse` otherwise.
+
+### `writeAnonResponse (job)`
+This asynchronous method cleans up the store and sets the empty value as a cookie in `job.http.response.headers`.
+
+### `writeAuthResponse (job)`
+This asynchronous method updates the `job.user` info in the store and sets the session ID as a cookie in `job.http.response.headers`.
+
 ## Session ID maintenance
 ### `setSessionId (id, job)`
 This asynchronous method set the session ID to the [job](https://github.com/do-/node-doix/wiki/Job) instance.
