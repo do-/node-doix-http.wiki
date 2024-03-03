@@ -40,8 +40,8 @@ const svc1 = new WebService (app, {
 	}),
 
 	on: {
-		start: job => {
-			job.uuid = Math.random ()
+		start: function () {
+			this.uuid = Math.random ()
 		}
 	},
 
