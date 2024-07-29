@@ -23,7 +23,7 @@ The only parameter here is a bag of options:
 | `from` | `Object` | what parts of HTTP requests must be read and how
 | `from.searchParams` | `Boolean` | whether to parse the URL query string
 | `from.bodyString` | `String => Object` | how to read the HTTP request body (if any)
-| `merger`| [ObjectMerger](ObjectMerger) | custom tool for merging together data read from different parts of the request |
+| `merger`| [ObjectMerger](https://github.com/do-/node-subclassable-object-merger/wiki) | custom tool for merging together data read from different parts of the request |
 
 # Methods
 
