@@ -21,12 +21,12 @@ The only parameter here is the bag of options.
 | ----------| - 
 | `listen` | options for the [`listen()`](https://nodejs.org/docs/latest/api/net.html#serverlistenoptions-callback) method. At least, the `port` should be set.
 | `server` | options for the server [construstor](https://nodejs.org/docs/latest/api/net.html#netcreateserveroptions-connectionlistener). May be omitted.
-| `logger` | a [winston](https://github.com/winstonjs/winston) compatible logger. [ConsoleLogger](https://github.com/do-/node-doix/wiki/ConsoleLogger) is acceptable.
+| `logger` | a [winston](https://github.com/winstonjs/winston) logger
 
 ## Events
 | Name | Description
 | ----------| - 
-| `start` | emitted at the end of the `listen ()` method
+| `start` | emitted at the end of the `listen ()` method. [Tracker.LOGGING_DETAILS](https://github.com/do-/node-events-to-winston/wiki#details-declaration) have the `{listen}` format
 | `finish` | emitted at the end of the `close ()` method
 
 # Methods
