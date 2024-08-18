@@ -1,6 +1,3 @@
-* [HttpRouter](HttpRouter)
-  * [HttpRequestContext](HttpRequestContext)
-* [HttpStaticSite](HttpStaticSite)
 * [WebService](WebService)
   * [HttpParamReader](HttpParamReader)
   * [HttpResultWriter](HttpResultWriter)
