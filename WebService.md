@@ -1,4 +1,4 @@
-`WebService` is a [JobSource](https://github.com/do-/node-doix/wiki/JobSource) that creates and launches jobs for each HTTP request came from an [HttpRouter](HttpRouter).
+`WebService` is a [JobSource](https://github.com/do-/node-doix/wiki/JobSource) that creates and launches jobs for each HTTP request came from an [HttpRouter](https://github.com/do-/node-protocol-agnostic-router/wiki/HttpRouter).
 
 Each job produced have the original [HttpRequestContext](HttpRequestContext) injected as the `http` field, so business methods see it as `this.http` and can, for instance call, `this.http.response.setHeader (..., ...)` directly, though it's recommended to avoid such practice and to use, instead of that, the high level API described here.
 
