@@ -1,4 +1,4 @@
-`HttpParamReader` is a helper object for filling up [Job](https://github.com/do-/node-doix/wiki/Job) `rq` property with parameter values read from an HTTP request.
+`HttpParamReader` is a helper object for filling up [Job](https://github.com/do-/node-doix/wiki/Job) `request` property with parameter values read from an HTTP request.
 
 Normally, it must be used as [WebService](WebService)'s `reader` option:
 
@@ -31,14 +31,14 @@ Normally, no method described below should be called directly. [WebService](WebS
 
 ## `readSearchParams (job)`
 
-Parses `job.http.request.url` search parameters and stores the obtained key-value pairs in `job.rq`.
+Parses `job.http.request.url` search parameters and stores the obtained key-value pairs in `job.request`.
 
 ## `toReadBodyAsString (job)`
 
-This asynchronous method fetches the request body with `job.http.getBodyAsString ()`, parses it with `from.bodyString` function and merges the result into `job.rq`.
+This asynchronous method fetches the request body with `job.http.getBodyAsString ()`, parses it with `from.bodyString` function and merges the result into `job.request`.
 
 ## `process (job)`
 
 If `from.searchParams` is `true`, invokes `readSearchParams (job)` to scan query parameters immediately.
 
-If `from.bodyString` is set, registers `toReadBodyAsString (job)` to be called on the job's `start`.
+If `from.bodyString` is set, registers `toReadBodyAsString (job)` to be called on the job's `init`.
