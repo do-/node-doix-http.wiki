@@ -57,7 +57,7 @@ The signature here is just like the [parent class](https://github.com/do-/node-d
 | `location` | common prefix to URLs of all requests processed, like Apache httpd's [<Location> directive](https://httpd.apache.org/docs/current/mod/core.html#location). Cannot be set with `filter`.
 | `filter` | an `HttpRequestContext => Boolean` general function detecting whether this JobSource must process the incoming message (normally, `location` should be set)
 | `methods` | Array of [HTTP method](https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods) names. Requests with methods not in list are rejected with the [405 Method Not Allowed](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/405) error
-|`reader`| An [HttpParamReader](HttpParamReader) instance. Used to read logical business method parameters (`job.rq`) from the physical `job.http.request`.
+|`reader`| An [HttpParamReader](HttpParamReader) instance. Used to read logical business method parameters (`job.request`) from the physical `job.http.request`.
 |`writer`| An [HttpResultWriter](HttpResultWriter) instance. Used to write logical business method result (`job.result`) into the  physical `job.http.response`.
 |`dumper`| Another (or maybe the same) [HttpResultWriter](HttpResultWriter) instance. Used to write (`job.error`) caught into  `job.http.response`.
 
