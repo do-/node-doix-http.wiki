@@ -62,17 +62,17 @@ The signature here is just like the [parent class](https://github.com/do-/node-d
 |`dumper`| Another (or maybe the same) [HttpResultWriter](HttpResultWriter) instance. Used to write (`job.error`) caught into  `job.http.response`.
 
 # Methods
+## `[Router.PROCESS_MESSAGE] (http)`
+As in any `JobSource`, creates a new `Job` instance based on current context (here, `HttpRequestContext`), sets its event handlers and launches the execution. For `WebService`, those handlers include parsing http request and writing http response (for details, see above).
+
+## `returnError (job)`
+Uses the `dumper` to return an HTTP response based on `job.error`.
+
+## `returnResponse (job)`
+Uses the `writer` to return an HTTP response based on `job.result`.
+
 ## `validate (job)`
 Verifies the `job` prior to even trying to fetch any logical parameters. In the default implementation, only calls `validateMethod (job)`.
 
 ## `validateMethod (job)`
 Checks for `job.http.request.method` to be in the `methods` list, otherwise schedules throwing an error with `{statusCode: 405}` by the end of handling the `start` event. 
-
-## `returnResponse (job)`
-Uses the `writer` to return an HTTP response based on `job.result`.
-
-## `returnError (job)`
-Uses the `dumper` to return an HTTP response based on `job.error`.
-
-## `[Router.PROCESS_MESSAGE] (http)`
-As in any `JobSource`, creates a new `Job` instance based on current context (here, `HttpRequestContext`), sets its event handlers and launches the execution. For `WebService`, those handlers include parsing http request and writing http response (for details, see above).
