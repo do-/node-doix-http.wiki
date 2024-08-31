@@ -1,5 +1,7 @@
 `HttpResultWriter` is a helper object for formatting [Job](https://github.com/do-/node-doix/wiki/Job)'s business method result as an HTTP response.
 
+The `stringify` function is applied unless the result is a [Readable stream](https://nodejs.org/api/stream.html#readable-streams).
+
 Normally, it must be used as [WebService](WebService)'s `writer` and `dumper` options:
 
 ```js
