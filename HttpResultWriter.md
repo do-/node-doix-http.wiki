@@ -18,7 +18,7 @@ Normally, it must be used as [WebService](WebService)'s `writer` and `dumper` op
 		type: 'application/json',
 		stringify: (err, job) => JSON.stringify ({
 			success: false, 
-			id: job.uuid,
+			id: job.id,
 			dt: new Date ().toJSON (), 
                 })
 	}),
