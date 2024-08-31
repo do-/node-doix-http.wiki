@@ -34,7 +34,7 @@ const svc1 = new WebService (app, {
 		type: 'application/json',
 		stringify: (err, job) => JSON.stringify ({
 			success: false, 
-			id: job.uuid,
+			id: job.id,
 			dt: new Date ().toJSON (), 
                 })
 	}),
