@@ -14,6 +14,7 @@ const svc1 = new WebService (app, {
 
 	methods: ['POST'],
 	
+//      getRequest  : ctx => {...ctx.pathParams, ...ctx.searchParams, ...ctx.bodyParams},
 //      parse       : str => JSON.parse (str),        // for .bodyParams
 //      stringify   : obj => JSON.stringify (obj),    // for .write ({...})
 //      createError : err => createError (500, err, {expose: false}),
