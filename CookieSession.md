@@ -8,6 +8,16 @@
 # Constructor
 The only parameter is the bag of options, to be copied to eponymous instance properties. To be defined in subclasses.
 
+```
+class extends CookieSession {
+  constructor (options = {}) {
+    super ({
+//    name: ...,
+      ...options
+    })
+}
+```
+
 ## Options
 | Name | Description |
 | - | - |
