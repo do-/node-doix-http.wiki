@@ -6,8 +6,9 @@
 |[doix-http-cookie-jwt](https://github.com/do-/node-doix-http-cookie-jwt)| [JSON Web Tokens](https://jwt.io/)
 
 # Constructor
-The only parameter is the bag of options, to be copied to eponymous instance properties. To be defined in subclasses. 
+The only parameter is the bag of options, to be copied to eponymous instance properties. To be defined in subclasses.
 
+## Options
 | Name | Description |
 | - | - |
 | `name` | The name to be used in [Cookie](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Cookie) and [Set-Cookie](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Set-Cookie) HTTP headers
