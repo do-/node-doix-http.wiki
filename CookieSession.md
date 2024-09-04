@@ -12,7 +12,7 @@ The only parameter is the bag of options, to be copied to eponymous instance pro
 ## Workflow integration
 ### `plugInto (ws)`
 This method sets the `CookieSession` instance as a session provider for the given [WebService](https://github.com/do-/node-doix-http/wiki/WebService) by adding listeners to its events:
-* `readRequest` at `'start'`;
+* `readRequest` at `'init'`;
 * `writeResponse` at `'end'`.
 
 ## HTTP protocol interaction
