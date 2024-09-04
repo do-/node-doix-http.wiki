@@ -23,6 +23,7 @@ class extends CookieSession {
 | - | - | - |
 | `name` | `String` | The name to be used in [Cookie](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Cookie) and [Set-Cookie](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Set-Cookie) HTTP headers
 | `ttl` | `Number` | Session time to live, in minutes
+| `attr` | `Object` | `{httpOnly:true}` by default, options for [cookie.serialize](https://www.npmjs.com/package/cookie#cookieserializename-value-options)
 
 
 # Methods
