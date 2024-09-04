@@ -5,6 +5,16 @@
 |[doix-http-cookie-redis](https://github.com/do-/node-doix-http-cookie-redis)| [Redis](https://redis.io/)
 |[doix-http-cookie-jwt](https://github.com/do-/node-doix-http-cookie-jwt)| [JSON Web Tokens](https://jwt.io/)
 
+Instances of such descendant classes are companion objects for [WebService](https://github.com/do-/node-doix-http/wiki/WebService).
+
+``` js
+class MyCookieSession extents CookieSession {/*...*/}
+
+const myWebService = new WebService ({/*...*/})
+
+new MyCookieSession ({/*...*/}).plugInto (myWebService)
+```
+
 # Constructor
 The only parameter is the bag of options, to be copied to eponymous instance properties. To be defined in subclasses.
 
