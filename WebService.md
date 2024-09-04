@@ -1,11 +1,5 @@
 `WebService` is a [JobSource](https://github.com/do-/node-doix/wiki/JobSource) that creates and launches jobs for each HTTP request came from an [HttpRouter](https://github.com/do-/node-protocol-agnostic-router/wiki/HttpRouter).
 
-Each job produced have the original [HttpRequestContext](https://github.com/do-/node-protocol-agnostic-router/wiki/HttpRequestContext) injected as the `http` field, so business methods see it as `this.http` and can, for instance call, `this.http.response.setHeader (..., ...)` directly, though it's recommended to avoid such practice and to use, instead of that, the high level API described here.
-
-When some HTTP specific is absolutely necessary, application developers are encouraged to format non-standard responses with the [`http-errors`](https://www.npmjs.com/package/http-errors) library or, at least, to follow its naming conventions (the `statusCode` property etc.)
-
-`WebService` is presumed to be configurable enough to be used as is in most applications, but it may be better to subclass it in some cases. Still, in such conditions it always worth to first consider subclassing `HttpParamReader` and/or `HttpResultWriter`, leaving `WebService` intact.
-
 ```js
 const svc1 = new WebService (app, {
 
