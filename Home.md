@@ -1,7 +1,4 @@
 * [WebService](WebService)
-  * [HttpParamReader](HttpParamReader)
-  * [HttpResultWriter](HttpResultWriter)
-* [Cookie](Cookie)
   * [CookieSession](CookieSession)
 
 See also:
