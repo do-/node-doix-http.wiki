@@ -12,7 +12,7 @@ const svc1 = new WebService (app, {
         location: '/_back/',
 // OR	test: ({request: {url}}) => url.indexOf ('/_back/?') === 0,
 
-	methods: ['POST'],
+//	methods: ['POST'],
 	
 //      getRequest  : ctx => {...ctx.pathParams, ...ctx.searchParams, ...ctx.bodyParams},
 //      parse       : str => JSON.parse (str),        // for .bodyParams
