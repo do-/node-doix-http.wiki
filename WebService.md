@@ -9,11 +9,13 @@ When some HTTP specific is absolutely necessary, application developers are enco
 ```js
 const svc1 = new WebService (app, {
 
+        name: 'myEndPoint',
         location: '/my-end-point/',
 // OR	test: http => http.path [0] === 'my-end-point',
 
 	methods: ['POST'],
 	
+//      request     : {},
 //      getRequest  : ctx => {...ctx.pathParams, ...ctx.searchParams, ...ctx.bodyParams},
 //      parse       : str => JSON.parse (str),        // for .bodyParams
 //      stringify   : obj => JSON.stringify (obj),    // for .write ({...})
@@ -27,16 +29,20 @@ const svc1 = new WebService (app, {
 //      charset     : 'utf-8'
 //      contentType :       // e. g. 'text/xml', 'application/soap+xml'
 
-//	on: {
-//		init: function () {
-//			this.uuid = Math.random ()
-//		}
-//	},
+//	globals:    {},
+//	generators: {},
+//      pools:      {},
+//	on:         {},
+
+//      logger:     app.logger,
+
+//      maxLatency: Infinity, 
+//      maxPending: Infinity, 
 
 })
 ```
 # Constructor
-In the example above, lines commented out represent default values.
+In the example above, lines commented out represent default values, uncommented ones show mandatory options.
 
 ## Options
 | Name | Description
