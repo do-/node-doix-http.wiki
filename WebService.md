@@ -10,18 +10,17 @@ const svc1 = new WebService (app, {
 	methods: ['POST'],
 	
 //      request     : {},
-//      getRequest  : ctx => {...ctx.pathParams, ...ctx.searchParams, ...ctx.bodyParams},
+//      getRequest  : http => {...http.pathParams, ...http.searchParams, ...http.bodyParams},
 //      parse       : str => JSON.parse (str),        // for .bodyParams
-//      stringify   : obj => JSON.stringify (obj),    // for .write ({...})
-//      createError : err => createError (500, err, {expose: false}),
-
 //      maxBodySize : 10 * 1024 * 1024
-//      pathMapping :       // e. g. ([type, id]) => ({type, id})
-//      keepBody    :       // e. g. function () {return this.path [0] === 'huge'}
+//      pathMapping :       // `path` => `pathParams`, e. g. ([type, id]) => ({type, id})
+//      keepBody    :       // when NOT to read it, e. g. function () {return this.path [0] === '~raw'}
 
 //      statusCode  : 200
 //      charset     : 'utf-8'
 //      contentType :       // e. g. 'text/xml', 'application/soap+xml'
+//      stringify   : obj => JSON.stringify (obj),    // for .write ({...})
+//      createError : err => createError (500, err, {expose: false}),
 
 //	globals:    {},
 //	generators: {},
