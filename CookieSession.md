@@ -19,9 +19,10 @@ class extends CookieSession {
 ```
 
 ## Options
-| Name | Description |
-| - | - |
-| `name` | The name to be used in [Cookie](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Cookie) and [Set-Cookie](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Set-Cookie) HTTP headers
+| Name | Type | Description |
+| - | - | - |
+| `name` | `String` | The name to be used in [Cookie](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Cookie) and [Set-Cookie](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Set-Cookie) HTTP headers
+| `ttl` | `Number` | Session time to live, in minutes
 
 
 # Methods
