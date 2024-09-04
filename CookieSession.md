@@ -53,13 +53,10 @@ This asynchronous method routes to:
 * `writeAuthResponse` otherwise.
 
 ### `writeAnonResponse (job)`
-This asynchronous method cleans up the store and sets the empty value as a cookie in `job.http.response.headers`.
+This asynchronous method cleans up the store and uses `job.http` to nullify and expire the cookie on the client.
 
 ### `writeAuthResponse (job)`
 This asynchronous method updates the `job.user` info in the store and sets the session ID as a cookie in `job.http.response.headers`.
-
-### `setHeader (http, value)`
-This synchronous method used by both `write*Response ` actually sets the HTTP `Set-Cookie` header using `job.http` and the required `value`.
 
 ## Session ID maintenance
 ### `setSessionId (id, job)`
