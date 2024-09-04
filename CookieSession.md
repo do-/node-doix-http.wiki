@@ -10,7 +10,7 @@ Instances of such descendant classes are companion objects for [WebService](http
 ``` js
 class MyCookieSession extents CookieSession {/*...*/}
 
-const myWebService = new WebService ({/*...*/})
+const myWebService = new WebService (myApp, {/*...*/})
 
 new MyCookieSession ({/*...*/}).plugInto (myWebService)
 ```
