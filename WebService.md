@@ -12,7 +12,7 @@ const svc1 = new WebService (app, {
         location: '/my-end-point/',
 // OR	test: http => http.path [0] === 'my-end-point',
 
-//	methods: ['POST'],
+	methods: ['POST'],
 	
 //      getRequest  : ctx => {...ctx.pathParams, ...ctx.searchParams, ...ctx.bodyParams},
 //      parse       : str => JSON.parse (str),        // for .bodyParams
