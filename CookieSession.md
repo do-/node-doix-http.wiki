@@ -1,4 +1,4 @@
-`CookieSession` is an abstract class considered to be a boilerplate for [cookie](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Cookie) based session lifecycles with various state storage mechanisms, such as:
+`CookieSession` is a base for implementing [cookie](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Cookie) based session lifecycles with various state storage mechanisms, such as:
 
 | module | user info store |
 | - | - |
