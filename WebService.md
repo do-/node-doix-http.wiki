@@ -36,7 +36,7 @@ const svc1 = new WebService (app, {
 })
 ```
 # Constructor
-The signature here is just like the [parent class](https://github.com/do-/node-doix/wiki/JobSource). Only some specific option added, see below.
+In the example above, lines commented out represent default values.
 
 ## Options
 | Name | Description
