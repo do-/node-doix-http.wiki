@@ -9,8 +9,8 @@ When some HTTP specific is absolutely necessary, application developers are enco
 ```js
 const svc1 = new WebService (app, {
 
-        location: '/_back/',
-// OR	test: ({request: {url}}) => url.indexOf ('/_back/?') === 0,
+        location: '/my-end-point/',
+// OR	test: http => http.path [0] === 'my-end-point',
 
 //	methods: ['POST'],
 	
@@ -45,6 +45,8 @@ The signature here is just like the [parent class](https://github.com/do-/node-d
 | `location` | common prefix to URLs of all requests processed, like Apache httpd's [<Location> directive](https://httpd.apache.org/docs/current/mod/core.html#location). Cannot be set with `filter`.
 | `filter` | an `HttpRequestContext => Boolean` general function detecting whether this JobSource must process the incoming message (normally, `location` should be set)
 | `methods` | Array of [HTTP method](https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods) names. Requests with methods not in list are rejected with the [405 Method Not Allowed](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/405) error
+| `getRequest` | The method to calculate `job.request` based on incoming [`HttpRequestContext`](https://github.com/do-/node-http-server-tools/wiki#reading-incoming-data)
+
 
 # Methods
 ## `[Router.PROCESS_MESSAGE] (http)`
