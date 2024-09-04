@@ -30,6 +30,9 @@ This asynchronous method cleans up the store and sets the empty value as a cooki
 ### `writeAuthResponse (job)`
 This asynchronous method updates the `job.user` info in the store and sets the session ID as a cookie in `job.http.response.headers`.
 
+### `setHeader (http, value)`
+This synchronous method used by both `write*Response ` actually sets the HTTP `Set-Cookie` header using `job.http` and the required `value`.
+
 ## Session ID maintenance
 ### `setSessionId (id, job)`
 This asynchronous method set the session ID to the [job](https://github.com/do-/node-doix/wiki/Job) instance.
