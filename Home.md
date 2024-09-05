@@ -20,8 +20,13 @@ const root = '...', host = '127.0.0.1', port = 8000
 
 const logger = winston.createLogger ({transports: [new winston.transports.Console ()]})
 const app    = new Application ({modules: {dir: {root}}, logger})
+
 const ws     = new WebService (app, {name: 'ws', methods: ['GET']})
-const srv    = new http.Server ((_, res) => ws.process (res)).listen ({host, port})
+
+const srv    = new http.Server ((_, res) => ws.process (res))
+srv.listen ({host, port})
+
+// now, check http://127.0.0.1?8000/?type=users
 ```
 
 ## Standalone Web Server
@@ -36,8 +41,12 @@ const root = '...', host = '127.0.0.1', port = 8000
 
 const logger = winston.createLogger ({transports: [new winston.transports.Console ()]})
 const app    = new Application ({modules: {dir: {root}}, logger})
+
 const router = new HttpRouter ({name: 'Roo', listen: {host, port}, logger})
 router.add (new WebService (app, {name: 'ws', location: '/api', methods: ['GET']}))
 // maybe add some more, with different `location`s
+
 router.listen ()
+
+// now, check http://127.0.0.1?8000/api/?type=users
 ```
