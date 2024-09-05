@@ -49,7 +49,7 @@ In the example above, lines commented out represent default values, uncommented 
 
 # Methods
 ## Top level
-## `process (response)`
+### `process (response)`
 This method is servicing incoming HTTP messages as a whole. For compatibility with [HttpRouter](https://github.com/do-/node-protocol-agnostic-router/wiki/HttpRouter), this method is aliased as `[Router.PROCESS_MESSAGE]`.
 
 For a given [http.ServerResponse](https://nodejs.org/docs/latest/api/http.html#class-httpserverresponse), it:
@@ -72,9 +72,11 @@ In the default implementation, just calls `validateHttpMethod`.
 ##### `validateHttpMethod (http)`
 Check for `http.request.method` to be present in `this.methods` and throws [405 Method Not Allowed](https://developer.mozilla.org/ru/docs/Web/HTTP/Status/405) if it is missing from there.
 
-## `onJobInit (job)`
+### `onJobInit (job)`
 This asynchronous method, called just after the [job](https://github.com/do-/node-doix/wiki/Job) is created, fetches the request body and fills in `job.request` with incoming parameters.
 
+#### `getRequest (http)`
+This method, called by `onJobInit`, returns the object of parameters to be merged into `job.request`. In the default implementation, it's `{...bodyParams, ...searchParams, ...pathParams}`. Can be both overridden in the derived class or set as a configuration parameter.
 
 ## Writing Result
 
