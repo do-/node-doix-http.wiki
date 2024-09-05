@@ -59,6 +59,13 @@ For a given [http.ServerResponse](https://nodejs.org/docs/latest/api/http.html#c
 ## `createHttpContext (response)`
 For a given [http.ServerResponse](https://nodejs.org/docs/latest/api/http.html#class-httpserverresponse), this method returns the corresponding [`HttpRequestContext`](https://github.com/do-/node-http-server-tools) instance using the current configuration. The result is checked out with `validateHttpContext`: in case of error it's both written in the HTTP response and thrown away.
 
+## `validateHttpContext (http)`
+This method is called for the freshly created [`HttpRequestContext`](https://github.com/do-/node-http-server-tools) before fetching its body. It must either do nothing or throw a 4xx [http error](https://www.npmjs.com/package/http-errors) if the request is somehow unacceptable.
+
+In the default implementation, just calls `validateHttpMethod`.
+
+## `validateHttpMethod (http)`
+Check for `http.request.method` to be present in `this.methods` and throws [405 Method Not Allowed](https://developer.mozilla.org/ru/docs/Web/HTTP/Status/405) if it is missing from there.
 
 ## `returnError (job)`
 Uses the `dumper` to return an HTTP response based on `job.error`.
@@ -66,8 +73,3 @@ Uses the `dumper` to return an HTTP response based on `job.error`.
 ## `returnResponse (job)`
 Uses the `writer` to return an HTTP response based on `job.result`.
 
-## `validate (job)`
-Verifies the `job` prior to even trying to fetch any logical parameters. In the default implementation, only calls `validateMethod (job)`.
-
-## `validateMethod (job)`
-Checks for `job.http.request.method` to be in the `methods` list, otherwise schedules throwing an error with `{statusCode: 405}` by the end of handling the `start` event. 
