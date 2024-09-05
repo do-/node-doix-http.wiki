@@ -48,8 +48,12 @@ In the example above, lines commented out represent default values, uncommented 
 
 
 # Methods
-## `[Router.PROCESS_MESSAGE] (http)`
-As in any `JobSource`, creates a new `Job` instance based on current context (here, `HttpRequestContext`), sets its event handlers and launches the execution. For `WebService`, those handlers include parsing http request and writing http response (for details, see above).
+## `process (response)`
+For a given [http.ServerResponse](https://nodejs.org/docs/latest/api/http.html#class-httpserverresponse), this top level method:
+* creates an [`HttpRequestContext`](https://github.com/do-/node-http-server-tools)
+* creates a [Job](https://github.com/do-/node-doix/wiki/Job) based on parameters fetched from `response.req`
+* writes out the [job.outcome ()](https://github.com/do-/node-doix/wiki/Job#outcome-) as the HTTP response.
+For compatibility with [HttpRouter](https://github.com/do-/node-protocol-agnostic-router/wiki/HttpRouter), this method is aliased as `[Router.PROCESS_MESSAGE]`.
 
 ## `returnError (job)`
 Uses the `dumper` to return an HTTP response based on `job.error`.
