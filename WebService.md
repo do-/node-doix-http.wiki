@@ -71,4 +71,7 @@ Check for `http.request.method` to be present in `this.methods` and throws [405 
 This asynchronous method, called just after the [job](https://github.com/do-/node-doix/wiki/Job) is created, fetches the request body and fills in `job.request` with incoming parameters.
 
 ## `onJobEnd (job)`
-This asynchronous method, called after the [job](https://github.com/do-/node-doix/wiki/Job) successfully called the business method and all `end` event handlers finished. It writes `job.result` as the HTTP response.
+This asynchronous method, called after the [job](https://github.com/do-/node-doix/wiki/Job) successfully called the business method and all `end` event handlers finished. It tries to write `job.result` as the HTTP response.
+
+## `onJobError (job)`
+This asynchronous method, called after some error occurred during the [job](https://github.com/do-/node-doix/wiki/Job) business method call or processing its results. `onJobError` tries to write `job.error` as the HTTP response.
