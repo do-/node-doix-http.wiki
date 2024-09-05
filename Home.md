@@ -29,7 +29,7 @@ srv.listen ({host, port})
 // now, check http://127.0.0.1?8000/?type=users
 ```
 
-## Standalone Web Server
+## Multiple Virtual Hosts
 ```js
 const http          = require ('http')
 const winston       = require ('winston')
