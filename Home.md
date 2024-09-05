@@ -8,7 +8,7 @@ module.exports = {
   },
 }
 ```
-That will be our application: the `Users` module implementing the sole `getList` method.
+That will be our application code base: the `Users` module implementing the sole `getList` method.
 ## Standalone Web Server
 ```js
 const http          = require ('http')
