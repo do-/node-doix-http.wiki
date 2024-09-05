@@ -10,7 +10,7 @@ module.exports = {
 ```
 That will be our application: the `Users` module implementing the sole `getList` method.
 ## Standalone Web Server
-```
+```js
 const http          = require ('http')
 const winston       = require ('winston')
 const {Application} = require ('doix')
@@ -22,4 +22,22 @@ const logger = winston.createLogger ({transports: [new winston.transports.Consol
 const app    = new Application ({modules: {dir: {root}}, logger})
 const ws     = new WebService (app, {name: 'ws', methods: ['GET']})
 const srv    = new http.Server ((_, res) => ws.process (res)).listen ({host, port})
+```
+
+## Standalone Web Server
+```js
+const http          = require ('http')
+const winston       = require ('winston')
+const {Application} = require ('doix')
+const {WebService}  = require ('doix-http')
+const {HttpRouter}  = require ('protocol-agnostic-router')
+
+const root = '...', host = '127.0.0.1', port = 8000
+
+const logger = winston.createLogger ({transports: [new winston.transports.Console ()]})
+const app    = new Application ({modules: {dir: {root}}, logger})
+const router = new HttpRouter ({name: 'Roo', listen: {host, port}, logger})
+router.add (new WebService (app, {name: 'ws', location: '/api', methods: ['GET']}))
+// maybe add some more, with different `location`s
+router.listen ()
 ```
