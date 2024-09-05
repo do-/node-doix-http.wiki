@@ -56,6 +56,10 @@ For a given [http.ServerResponse](https://nodejs.org/docs/latest/api/http.html#c
 * [creates](https://github.com/do-/node-doix/wiki/JobSource#createjob-request--) a [Job](https://github.com/do-/node-doix/wiki/Job) based on parameters fetched from [`response.req`](https://nodejs.org/docs/latest/api/http.html#responsereq)
 * writes out the [job.outcome ()](https://github.com/do-/node-doix/wiki/Job#outcome-) as the HTTP response.
 
+## `createHttpContext (response)`
+For a given [http.ServerResponse](https://nodejs.org/docs/latest/api/http.html#class-httpserverresponse), this method returns the corresponding [`HttpRequestContext`](https://github.com/do-/node-http-server-tools) instance using the current configuration. The result is checked out with `validateHttpContext`: in case of error it's both written in the HTTP response and thrown away.
+
+
 ## `returnError (job)`
 Uses the `dumper` to return an HTTP response based on `job.error`.
 
