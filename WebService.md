@@ -67,9 +67,8 @@ In the default implementation, just calls `validateHttpMethod`.
 ## `validateHttpMethod (http)`
 Check for `http.request.method` to be present in `this.methods` and throws [405 Method Not Allowed](https://developer.mozilla.org/ru/docs/Web/HTTP/Status/405) if it is missing from there.
 
-## `returnError (job)`
-Uses the `dumper` to return an HTTP response based on `job.error`.
+## `onJobInit (job)`
+This asynchronous method, called just after the [job](https://github.com/do-/node-doix/wiki/Job) is created, fetches the request body and fills in `job.request` with incoming parameters.
 
-## `returnResponse (job)`
-Uses the `writer` to return an HTTP response based on `job.result`.
-
+## `onJobEnd (job)`
+This asynchronous method, called after the [job](https://github.com/do-/node-doix/wiki/Job) successfully called the business method and all `end` event handlers finished. It writes `job.result` as the HTTP response.
