@@ -184,7 +184,7 @@ An exception is made for [Readable streams](https://nodejs.org/docs/latest/api/s
 
 Instead of returning any result, a method may end with throwing an error. If it's a special [http error](https://www.npmjs.com/package/http-errors), its meta information is used to construct the HTTP response: the `statusCode` overrides any previously set; in case of falsy `expose` the `message` is replaced by the fixed status text. Any generic `Error` is wrapped up with the configured `createError`. Finally, if the method throws a value of some random type, it's first transformed into `Job.NotAnError` then treated the same as described above.
 
-As a last resort, the application developer can use the raw [`this.http.response`](https://nodejs.org/docs/latest/api/http.html#class-httpserverresponse).
+As lasts resorts, the application developer can use [`this.http.write*`](https://github.com/do-/node-http-server-tools/wiki#writing-results) methods or, eventually, the raw [`this.http.response`](https://nodejs.org/docs/latest/api/http.html#class-httpserverresponse).
 
 Further down this section, options affecting the response are described individually.
 
