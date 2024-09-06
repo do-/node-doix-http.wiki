@@ -54,15 +54,23 @@ Start it up and check `http://127.0.0.1:8000/?type=echo`. The response body must
 Add some more search parameters (but `id`, `action` and `part`, as they [affect](https://github.com/do-/node-doix/wiki/NamingConventions) selecting the method), watch them appear in the response. Try some `POST` requests with valid JSON as body: that content will be merged with parameters read from the URL string.
 
 ### Plugged into a Router
-In the example above, the bare standard [http.Server](https://nodejs.org/docs/latest/api/http.html#class-httpserver) just feeds incoming [http.ServerResponse](https://nodejs.org/docs/latest/api/http.html#class-httpserverresponse) instances to the [`ws.process`](https://github.com/do-/node-doix-http/wiki/WebService#process-response) method. That basically works, but to further develop such code in a maintainable way, one absolutely need to add here at least some logging and error handling.
+In the example above, the bare standard [http.Server](https://nodejs.org/docs/latest/api/http.html#class-httpserver) just feeds incoming [http.ServerResponse](https://nodejs.org/docs/latest/api/http.html#class-httpserverresponse) instances to the [`ws.process`](https://github.com/do-/node-doix-http/wiki/WebService#process-response) method. It basically works, but to further develop such code in a maintainable way, one absolutely need to add here at least some logging and error handling. Having multiple services sharing the same host:port, but distinct by some conditions on the URL is, too a must.
+
+There are lots of solutions to the issues listed above. Here, we'll stick with one of them, the [`HttpRouter`](https://github.com/do-/node-protocol-agnostic-router/wiki/HttpRouter), from a companion module to first install separately:
+
+```sh
+npm install protocol-agnostic-router
+```
+
+That done, we can rewrite our script as
 
 ```js
 // now, the service...
 const {HttpRouter}  = require ('protocol-agnostic-router')
 
 const router = new HttpRouter ({name: 'EndPoint', listen: {host, port}, logger})
-router.add (new WebService (app, {name: 'ws', location: '/api', methods: ['GET', 'POST']}))
-// maybe add some more, with different `location`s
+router.add (new WebService (app, {name: 'ws', location: '/api-v1', methods: ['GET', 'POST']}))
+// router.add (new WebService (app, {name: 'ws1', location: '/api-v2', methods: ['GET', 'POST']}))
 
 router.listen ()
 ```
