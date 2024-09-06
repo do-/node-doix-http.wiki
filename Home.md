@@ -125,15 +125,17 @@ The mandatory non empty array of [HTTP request methods](https://developer.mozill
 
 # Reading Request
 Options from this section affect the way the object later visible as `this.request` is constructed from the incoming HTTP message.
+Other than that, the application code may operate on the [HttpRequestContext](https://github.com/do-/node-http-server-tools) instance `this.http`, specifically:
+
+* `this.http.request`: the original [ClientRequest](https://nodejs.org/api/http.html#class-httpclientrequest);
+* `this.http.url`: the reconstructed [URL](https://nodejs.org/api/url.html);
+* `this.http.path`: the URL's pathname, split by '/' and cleaned up;
+* `this.http.body`: the whole body as a [Buffer](https://nodejs.org/docs/latest/api/buffer.html#buffer);
+* `this.http.bodyText`: the same, as a string.
+* `this.http.response`: the original [ServerResponse](https://nodejs.org/api/http.html#class-httpserverresponse);
 
 ## `request`
 The content of this object, empty by default, will be used as a base for every `this.request`, with le lowest priority.
-
-Other than that, the application code may operate on the [HttpRequestContext](https://github.com/do-/node-http-server-tools) instance `this.http`, specifically:
-* `this.http.request`: the original [ClientRequest](https://nodejs.org/api/http.html#class-httpclientrequest);
-* `this.http.response`: the original [ServerResponse](https://nodejs.org/api/http.html#class-httpserverresponse);
-* `this.http.body`: the whole body as a [Buffer](https://nodejs.org/docs/latest/api/buffer.html#buffer);
-* `this.http.bodyText`: the same, as a string.
 
 ## `getRequest`
 This function with the [HttpRequestContext](https://github.com/do-/node-http-server-tools/wiki#reading-incoming-data) argument merges parameters read from three different HTTP request parts into one object.
