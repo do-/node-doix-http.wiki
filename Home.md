@@ -93,8 +93,8 @@ const ws = new WebService (app, {
 //      getRequest  : http => {...http.pathParams, ...http.searchParams, ...http.bodyParams},
 //      parse       : str => JSON.parse (str),        // for .bodyParams
 //      maxBodySize : 10 * 1024 * 1024,
-//      pathMapping :       // `path` => `pathParams`, e. g. ([type, id]) => ({type, id})
 //      keepBody    :       // when NOT to read it, e. g. function () {return this.path [0] === '~raw'},
+//      pathMapping :       // `path` => `pathParams`, e. g. ([type, id]) => ({type, id})
 
 //      statusCode  : 200,
 //      contentType : 'application/json',
@@ -148,3 +148,7 @@ class extends WebService {
   }
 }
 ```
+## `parse`
+Defaulting to [`JSON.parse()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse), this function is used to transform the HTTP request body completely read as a string, into an Object. 
+
+For SOAP services, some XML parser must be used here.
