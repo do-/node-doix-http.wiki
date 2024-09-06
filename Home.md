@@ -133,3 +133,15 @@ One may use it, say, to restrict the source of input
 ```js
 getRequest: http => http.bodyParams, // the URL will be ignored
 ```
+
+Instead of setting this option, one may rewrite the eponymous method, which may be handy to add new parameter sources:
+```js
+class extends WebService {
+  getRequest (http) {
+    return {
+      ...super.getRequest (http),
+      _secret: http.request.header ['x-my-secret'],
+    }
+  }
+}
+```
