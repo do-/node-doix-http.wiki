@@ -172,7 +172,7 @@ In some cases, though, the business method must read it progressively, as a [Rea
 If the request has the body and reading it is not prevented, its length, in bytes, must not exceed `maxBodySize`, 10 Mb by default. Otherwise, [413 Content Too Large](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/413) is thrown.
 
 ### `pathBase`
-If the Webservice is colocated with several others and receives only requests which URLs have a common prefix, one may want to exclude it from the application's visibllity. Consider a URL like `http://127.0.0.1/api/v.1.0.1/users/1`: the `api/v.1.0.1` part here is, probably subject to each environment configuration while `users/1` carries the business valuable data.
+If the WebService is colocated with several others and receives only requests which URLs have a common prefix, one may want to exclude it from the application's visibllity. Consider a URL like `http://127.0.0.1/api/v.1.0.1/users/1`: the `api/v.1.0.1` part here is, probably subject to each environment configuration while `users/1` carries the business valuable data.
 
 By setting `pathBase` to `2` in that case, we limit `path` to `['users', '1']`. Neither will the API version pollute the `pathParams` (if any, see right below).
 
