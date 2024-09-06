@@ -178,6 +178,12 @@ pathMapping: ([type, id]) => ({type, id})
 as shown above. That will be used to construct `this.http.pathParams`. By default, `pathParams` are always here and even merged into `this.request`, yet, without `pathMapping` defined, it's an empty object `{}`.
 
 ## Writing Response
+Normally, the business method invoked by `WebService` should return a serializable value (typically, a plain Object): in that case it's subject to `stringify` and output with `statusCode`, `contentType` and `charset`.
+
+An exception is made for [Readable streams](https://nodejs.org/docs/latest/api/stream.html#readable-streams): they are piped directly to `this.http.response`, global `contentType` and `charset` are ignored.
+
+Naturally, any method may end with throwing an error instead of returning any result. If it's a special [http error](https://www.npmjs.com/package/http-errors), its meta information is used to construct the HTTP response.
+
 Options from this section affect the way the business object result or error is written into the HTTP response [ServerResponse](https://nodejs.org/api/http.html#class-httpserverresponse).
 
 ### `statusCode`
