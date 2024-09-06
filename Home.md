@@ -75,4 +75,4 @@ router.add (new WebService (app, {name: 'ws', location: '/api-v1', methods: ['GE
 router.listen ()
 ```
 
-The same (or one may opt to create another) winston logger will be used to track the router's lifecycle, including intercepted errors.
+The same (or one may opt to create another) winston logger will be used to track the router's lifecycle, including intercepted errors. Multiple virtual hosts can be added at once (not necessarily WebService instances, but everything capable of processing `response` objects).
