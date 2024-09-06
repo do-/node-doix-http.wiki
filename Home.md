@@ -1,14 +1,24 @@
-# How to use
+`doix-http` is an addon for [`doix`](https://github.com/do-/node-doix) framework for adding [Web services](https://www.w3.org/TR/ws-arch/) to `doix` [applications](https://github.com/do-/node-doix/wiki/Application).
+
+# Basic usage
+In this section, a trivial sample echo service is used to illustrate some of the framework's basic concepts. 
+
 ## Prerequisites
-Make a directory, it's path will be referred as `root`. Place a file `${root}/Users.js`:
+First, as usual:
+```
+npm install doix-http
+```
+Then, create a module implementing the necessary business logic. Make a directory, it's path will be referred as `root`. Place there a file `${root}/Echo.js`:
 ```js
 module.exports = {
   getList: function () {
-    return [{id: 1, label: 'Admin'}]
+    return this.request
   },
 }
 ```
-That will be our application code base: the `Users` module implementing the sole `getList` method.
+The method name `getList` here is determined by the default [naming conventions](https://github.com/do-/node-doix/wiki/NamingConventions) feel free to use the documentation to alter it as needed.
+
+`this.request` is the part of the `doix` [`Job`](https://github.com/do-/node-doix/wiki/Job) API.
 ## Standalone Web Server
 ```js
 const http          = require ('http')
