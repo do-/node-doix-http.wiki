@@ -129,6 +129,12 @@ Options from this section affect the way the object later visible as `this.reque
 ## `request`
 The content of this object, empty by default, will be used as a base for every `this.request`, with le lowest priority.
 
+Other than that, the application code may operate on the [HttpRequestContext](https://github.com/do-/node-http-server-tools) instance `this.http`, specifically:
+* `this.http.request`: the original [ClientRequest](https://nodejs.org/api/http.html#class-httpclientrequest);
+* `this.http.response`: the original [ServerResponse](https://nodejs.org/api/http.html#class-httpserverresponse);
+* `this.http.body`: the whole body as a [Buffer](https://nodejs.org/docs/latest/api/buffer.html#buffer);
+* `this.http.bodyText`: the same, as a string.
+
 ## `getRequest`
 This function with the [HttpRequestContext](https://github.com/do-/node-http-server-tools/wiki#reading-incoming-data) argument merges parameters read from three different HTTP request parts into one object.
 
