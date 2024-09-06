@@ -167,3 +167,4 @@ Normally, for `POST` / `PUT` / `PATCH` requests, `WebService` tries to read the 
 In some cases, though, the business method must read it progressively, as a [Readable stream](https://nodejs.org/docs/latest/api/stream.html#readable-streams). To make it possible, the `WebService` must be configured with `keepBody` returning `true` in such cases. Then, even for for `POST` / `PUT` / `PATCH` `this.http.bodyText` will be `''` and `this.http.bodyParams` — `{}`.
 
 ## `maxBodySize`
+If the request has the body and reading it is not prevented, its length, in bytes, must not exceed `maxBodySize`, 10 Mb by default. Otherwise, [413 Content Too Large](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/413) is thrown.
