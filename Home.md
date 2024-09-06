@@ -92,13 +92,13 @@ const ws = new WebService (app, {
 //      request     : {},
 //      getRequest  : http => {...http.pathParams, ...http.searchParams, ...http.bodyParams},
 //      parse       : str => JSON.parse (str),        // for .bodyParams
-//      maxBodySize : 10 * 1024 * 1024
+//      maxBodySize : 10 * 1024 * 1024,
 //      pathMapping :       // `path` => `pathParams`, e. g. ([type, id]) => ({type, id})
-//      keepBody    :       // when NOT to read it, e. g. function () {return this.path [0] === '~raw'}
+//      keepBody    :       // when NOT to read it, e. g. function () {return this.path [0] === '~raw'},
 
-//      statusCode  : 200
-//      charset     : 'utf-8'
-//      contentType :       // e. g. 'text/xml', 'application/soap+xml'
+//      statusCode  : 200,
+//      charset     : 'utf-8',
+//      contentType : 'application/json',
 //      stringify   : obj => JSON.stringify (obj),    // for .write ({...})
 //      createError : err => createError (500, err, {expose: false}),
 
