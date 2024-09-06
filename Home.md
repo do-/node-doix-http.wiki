@@ -119,10 +119,10 @@ with each option described below. Here, lines commented out with explicit values
 ## `name`
 The unique name of this Web service among all [job sources](https://github.com/do-/node-doix/wiki/JobSource) in the containing [Application](https://github.com/do-/node-doix/wiki/Application).
 
+Simply put, the technical name to appear in logs.
 ## `methods`
 The mandatory non empty array of [HTTP request methods](https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods), uppercase, to detect requests subject to be closed with [405 Method Not Allowed](https://developer.mozilla.org/ru/docs/Web/HTTP/Status/405) without any further processing.
 
-Simply put, the technical name to appear in logs.
 # Reading Request
 Options from this section affect the way the object later visible as `this.request` is constructed from the incoming HTTP message.
 
