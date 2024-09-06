@@ -16,7 +16,7 @@ module.exports = {
   },
 }
 ```
-The method name `getList` here is determined by the default [naming conventions](https://github.com/do-/node-doix/wiki/NamingConventions) feel free to use the documentation to alter it as needed.
+The method name `getList` here is determined by the default [naming conventions](https://github.com/do-/node-doix/wiki/NamingConventions). Feel free to to alter it as needed.
 
 `this.request` is the part of the `doix` [`Job`](https://github.com/do-/node-doix/wiki/Job) API.
 ## Standalone Web Server
