@@ -184,6 +184,8 @@ An exception is made for [Readable streams](https://nodejs.org/docs/latest/api/s
 
 Instead of returning any result, a method may end with throwing an error. If it's a special [http error](https://www.npmjs.com/package/http-errors), its meta information is used to construct the HTTP response: the `statusCode` overrides any previously set; in case of falsy `expose` the `message` is replaced by the fixed status text. Any generic `Error` is wrapped up with the configured `createError`. Finally, if the method throws a value of some random type, it's first transformed into `Job.NotAnError` then treated the same as described above.
 
+As a last resort, the application developer can use the raw [`this.http.response`](https://nodejs.org/docs/latest/api/http.html#class-httpserverresponse).
+
 Further down this section, options affecting the response are described individually.
 
 ### `statusCode`
@@ -198,11 +200,10 @@ The value of the [Content-Type](https://developer.mozilla.org/en-US/docs/Web/HTT
 
 ```js
 this.http.contentType = 'text/cryptic'
+// or even
+// this.http.response.setHeader ('content-type', 'application/warm')
 ```
-or even
-```js
-this.http.response.setHeader ('content-type', 'application/warm')
-```
+
 or the method returns a [Readable stream](https://nodejs.org/docs/latest/api/stream.html#readable-streams) (in which case, `this.http.contentType` works too, but the global configured `contentType` is ignored in favor of the hardcoded `application/octet-stream`).
 
 ### `charset`
