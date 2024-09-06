@@ -192,6 +192,8 @@ Further down this section, options affecting the response are described individu
 The [response.statusCode](https://nodejs.org/docs/latest/api/http.html#responsestatuscode) set normally. To set a non standard value in a specific business method, `this.http.statusCode` is available:
 ```js
 this.http.statusCode = 201
+// TIMTOWTDI
+// this.http.response.statusCode = 201
 ```
 In case of error, it is overridden anyway.
 
