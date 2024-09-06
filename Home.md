@@ -85,7 +85,7 @@ const ws = new WebService (app, {
         name: 'myEndPoint',
 
 //      location: '/my-end-point/',
-// OR	test: http => http.path [0] === 'my-end-point',
+// OR	test: req => req.url.slice (0, 4) === '/roo',
 
 	methods: ['POST'],
 	
@@ -233,3 +233,6 @@ Like [Apache httpd's `Location`](https://httpd.apache.org/docs/2.4/mod/core.html
 [nginx' `location`](https://nginx.org/en/docs/http/ngx_http_core_module.html#location) and similar directives. 
 
 It may be a string or a regular expression. For a string valued `location`, the `pathBase` is set automatically. Otherwise, the developer should set it explicitly.
+
+### `test` 
+This function, if set, receives each [request](https://nodejs.org/docs/latest/api/http.html#class-httpclientrequest) incoming to the router and must return a Boolean value indicating whether the WebService accepts the message for processing. This is a more flexible alternative to `location`.
