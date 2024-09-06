@@ -159,9 +159,11 @@ Defaulting to [`JSON.parse()`](https://developer.mozilla.org/en-US/docs/Web/Java
 
 For SOAP services, some XML parser must be used here.
 
+In some cases, the developer may opt to set it to an empty function an to operate on `this.http.bodyText` or `this.http.body` directly.
+
 ## `keepBody`
 Normally, for `POST` / `PUT` / `PATCH` requests, `WebService` tries to read the whole body before proceeding `getRequest`, to make `bodyParams` available.
 
-In some cases, though, the business method must read it progressively, as a [Readable stream](https://nodejs.org/docs/latest/api/stream.html#readable-streams). To make this possible, the `WebService` must be configured with `keepBody` returning `true` in such cases.
+In some cases, though, the business method must read it progressively, as a [Readable stream](https://nodejs.org/docs/latest/api/stream.html#readable-streams). To make it possible, the `WebService` must be configured with `keepBody` returning `true` in such cases. Then, even for for `POST` / `PUT` / `PATCH` `this.http.bodyText` will be `''` and `this.http.bodyParams` — `{}`.
 
 ## `maxBodySize`
