@@ -94,6 +94,7 @@ const ws = new WebService (app, {
 //      parse       : str => JSON.parse (str),        // for .bodyParams
 //      keepBody    :       // when NOT to read it, e. g. function () {return this.path [0] === '~raw'},
 //      maxBodySize : 10 * 1024 * 1024,
+//      pathBase    : 0,
 //      pathMapping :       // `path` => `pathParams`, e. g. ([type, id]) => ({type, id})
 
 //      statusCode  : 200,
@@ -129,7 +130,7 @@ Other than that, the application code may operate on the [HttpRequestContext](ht
 
 * `this.http.request`: the original [ClientRequest](https://nodejs.org/api/http.html#class-httpclientrequest);
 * `this.http.url`: the reconstructed [URL](https://nodejs.org/api/url.html);
-* `this.http.path`: the URL's pathname, split by '/' and cleaned up;
+* `this.http.path`: the URL's pathname, split by '/' cleaned up, with `pathBase` elements omitted;
 * `this.http.body`: the whole body as a [Buffer](https://nodejs.org/docs/latest/api/buffer.html#buffer);
 * `this.http.bodyText`: the same, as a string.
 
@@ -169,6 +170,11 @@ In some cases, though, the business method must read it progressively, as a [Rea
 
 ### `maxBodySize`
 If the request has the body and reading it is not prevented, its length, in bytes, must not exceed `maxBodySize`, 10 Mb by default. Otherwise, [413 Content Too Large](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/413) is thrown.
+
+### `pathBase`
+If the Webservice is colocated with several others and receives only requests which URLs have a common prefix, one may want to exclude it from the application's visibllity. Consider a URL like `http://127.0.0.1/api/v.1.0.1/users/1`: the `api/v.1.0.1` part here is, probably subject to each environment configuration while `users/1` carries the business valuable data.
+
+By setting `pathBase` to `2` in that case, we limit `path` to `['users', '1']`. Neither will the API version pollute the `pathParams` (if any, see right below).
 
 ### `pathMapping`
 Unlike in widely known REST inspired frameworks, `doix-http` doesn't map URLs to individual methods using global [NamingConventions](https://github.com/do-/node-doix/wiki/NamingConventions) instead. It's though possible to use a common RESTful-like pattern, by, say, reading the `type` parameter from the root part of the [URL pathname](https://developer.mozilla.org/en-US/docs/Web/API/URL/pathname) and 'id' from the next one (if present). To do this, one should configure 
