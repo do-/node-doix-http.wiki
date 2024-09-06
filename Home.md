@@ -4,10 +4,12 @@
 In this section, a trivial sample echo service is used to illustrate some of the framework's basic concepts. 
 
 ## Prerequisites
+### Install
 First, as usual:
 ```
 npm install doix-http
 ```
+### Set Up an Application
 Then, create a module implementing the necessary business logic. Make a directory, it's path will be referred as `root`. Place there a file `${root}/Echo.js`:
 ```js
 module.exports = {
@@ -19,7 +21,9 @@ module.exports = {
 The method name `getList` here is determined by the default [naming conventions](https://github.com/do-/node-doix/wiki/NamingConventions). Feel free to to alter it as needed.
 
 `this.request` is the part of the `doix` [`Job`](https://github.com/do-/node-doix/wiki/Job) API.
-## Standalone Web Server
+### Start index.js
+
+### Standalone Web Server
 ```js
 const http          = require ('http')
 const winston       = require ('winston')
@@ -39,7 +43,7 @@ srv.listen ({host, port})
 // now, check http://127.0.0.1?8000/?type=users
 ```
 
-## Multiple Virtual Hosts
+### Multiple Virtual Hosts
 ```js
 const http          = require ('http')
 const winston       = require ('winston')
