@@ -196,7 +196,7 @@ this.http.statusCode = 201
 // this.http.response.statusCode = 201
 ```
 In case of error, it is overridden anyway.
-#### Text Results
+#### Serializable Results
 Options listed here are applied to results not being [Buffers](https://nodejs.org/docs/latest/api/buffer.html#buffer) nor [Readable streams](https://nodejs.org/docs/latest/api/stream.html#readable-streams) (in which case, `this.http.contentType` works too, but the global configured `contentType` is ignored in favor of the hardcoded `application/octet-stream`).
 
 ##### `stringify`
