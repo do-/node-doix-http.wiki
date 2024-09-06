@@ -122,5 +122,14 @@ The unique name of this Web service among all [job sources](https://github.com/d
 Simply put, the technical name to appear in logs.
 # Reading Request
 Options from this section affect the way the object later visible as `this.request` is constructed from the incoming HTTP message.
+
 ## `request`
 The content of this object, empty by default, will be used as a base for every `this.request`, with le lowest priority.
+
+## `getRequest`
+This function with the [HttpRequestContext](https://github.com/do-/node-http-server-tools/wiki#reading-incoming-data) argument merges parameters read from three different HTTP request parts into one object.
+
+One may use it, say, to restrict the source of input
+```js
+getRequest: http => http.bodyParams, // the URL will be ignored
+```
