@@ -168,3 +168,10 @@ In some cases, though, the business method must read it progressively, as a [Rea
 
 ## `maxBodySize`
 If the request has the body and reading it is not prevented, its length, in bytes, must not exceed `maxBodySize`, 10 Mb by default. Otherwise, [413 Content Too Large](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/413) is thrown.
+
+## `pathMapping`
+Unlike in widely known REST inspired frameworks, `doix-http` doesn't map URLs to individual methods using global [NamingConventions](https://github.com/do-/node-doix/wiki/NamingConventions) instead. It's though possible to use a common RESTful-like pattern, by, say, reading the `type` parameter from the root part of the [URL pathname](https://developer.mozilla.org/en-US/docs/Web/API/URL/pathname) and 'id' from the next one (if present). To do this, one should configure 
+```js
+pathMapping: ([type, id]) => ({type, id})
+```
+as shown above. That will be used to construct `this.http.pathParams`. By default, `pathParams` are always here and even merged into `this.request`, yet, without `pathMapping` defined, it's an empty object `{}`.
