@@ -7,6 +7,7 @@ In this section, a trivial sample echo service is used to illustrate some of the
 ### Install
 First, as usual:
 ```
+npm init
 npm install doix-http
 ```
 ### Set Up an Application
@@ -21,20 +22,25 @@ module.exports = {
 The method name `getList` here is determined by the default [naming conventions](https://github.com/do-/node-doix/wiki/NamingConventions). Feel free to to alter it as needed.
 
 `this.request` is the part of the `doix` [`Job`](https://github.com/do-/node-doix/wiki/Job) API.
-### Start index.js
 
-### Standalone Web Server
+### Start index.js
+In the directory where `npm init` was executed, create the file named `index.js` containing:
 ```js
+const root = '...', host = '127.0.0.1', port = 8000
+
 const http          = require ('http')
 const winston       = require ('winston')
 const {Application} = require ('doix')
 const {WebService}  = require ('doix-http')
 
-const root = '...', host = '127.0.0.1', port = 8000
-
 const logger = winston.createLogger ({transports: [new winston.transports.Console ()]})
 const app    = new Application ({modules: {dir: {root}}, logger})
-
+// now, the service...
+```
+##
+### Standalone Web Server
+```js
+// now, the service...
 const ws     = new WebService (app, {name: 'ws', methods: ['GET']})
 
 const srv    = new http.Server ((_, res) => ws.process (res))
@@ -45,22 +51,13 @@ srv.listen ({host, port})
 
 ### Multiple Virtual Hosts
 ```js
-const http          = require ('http')
-const winston       = require ('winston')
-const {Application} = require ('doix')
-const {WebService}  = require ('doix-http')
+// now, the service...
 const {HttpRouter}  = require ('protocol-agnostic-router')
-
-const root = '...', host = '127.0.0.1', port = 8000
-
-const logger = winston.createLogger ({transports: [new winston.transports.Console ()]})
-const app    = new Application ({modules: {dir: {root}}, logger})
 
 const router = new HttpRouter ({name: 'Roo', listen: {host, port}, logger})
 router.add (new WebService (app, {name: 'ws', location: '/api', methods: ['GET']}))
 // maybe add some more, with different `location`s
 
 router.listen ()
-
 // now, check http://127.0.0.1?8000/api/?type=users
 ```
