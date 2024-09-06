@@ -132,7 +132,6 @@ Other than that, the application code may operate on the [HttpRequestContext](ht
 * `this.http.path`: the URL's pathname, split by '/' and cleaned up;
 * `this.http.body`: the whole body as a [Buffer](https://nodejs.org/docs/latest/api/buffer.html#buffer);
 * `this.http.bodyText`: the same, as a string.
-* `this.http.response`: the original [ServerResponse](https://nodejs.org/api/http.html#class-httpserverresponse);
 
 ### `request`
 The content of this object, empty by default, will be used as a base for every `this.request`, with le lowest priority.
@@ -177,3 +176,13 @@ Unlike in widely known REST inspired frameworks, `doix-http` doesn't map URLs to
 pathMapping: ([type, id]) => ({type, id})
 ```
 as shown above. That will be used to construct `this.http.pathParams`. By default, `pathParams` are always here and even merged into `this.request`, yet, without `pathMapping` defined, it's an empty object `{}`.
+
+## Writing Response
+Options from this section affect the way the business object result or error is written into the HTTP response [ServerResponse](https://nodejs.org/api/http.html#class-httpserverresponse).
+
+### `statusCode`
+The [response.statusCode](https://nodejs.org/docs/latest/api/http.html#responsestatuscode) set normally. To set a non standard value in a specific method, `this.http.statusCode` is available:
+```js
+this.http.statusCode = 201
+```
+In case of error, it is overridden anyway.
