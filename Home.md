@@ -195,5 +195,6 @@ this.http.contentType = 'text/cryptic'
 ```
 or even
 ```js
-this.http.response.setHeader ('content-type', 'application/warm').
+this.http.response.setHeader ('content-type', 'application/warm')
 ```
+or the method returns a [Readable stream](https://nodejs.org/docs/latest/api/stream.html#readable-streams) (in which case, `this.http.contentType` also works, but the global configured `contentType` is ignored in favor of the hardcoded `application/octet-stream`).
