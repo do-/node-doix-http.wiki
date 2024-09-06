@@ -219,3 +219,9 @@ The `charset` option appended to the [Content-Type](https://developer.mozilla.or
 This function must translate a generic [Error](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error) object into an [http error](https://www.npmjs.com/package/http-errors). By default, wraps it into [500 Internal Server Error](https://developer.mozilla.org/ru/docs/Web/HTTP/Status/500). 
 
 In certain applications, may detect specific meta information and give away special codes like [422 Unprocessable Content](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/422) for validation errors.
+
+## Routing
+Options in this section work only with [`HttpRouter`](https://github.com/do-/node-protocol-agnostic-router/wiki/HttpRouter).
+### `location` 
+Simirar to [Apache httpd's `Location`](https://httpd.apache.org/docs/2.4/mod/core.html#location), 
+[nginx' `location`](https://nginx.org/en/docs/http/ngx_http_core_module.html#location) and so on directive with a fixed URL path, without any wildcards.
