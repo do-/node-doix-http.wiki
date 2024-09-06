@@ -92,8 +92,8 @@ const ws = new WebService (app, {
 //      request     : {},
 //      getRequest  : http => {...http.pathParams, ...http.searchParams, ...http.bodyParams},
 //      parse       : str => JSON.parse (str),        // for .bodyParams
-//      maxBodySize : 10 * 1024 * 1024,
 //      keepBody    :       // when NOT to read it, e. g. function () {return this.path [0] === '~raw'},
+//      maxBodySize : 10 * 1024 * 1024,
 //      pathMapping :       // `path` => `pathParams`, e. g. ([type, id]) => ({type, id})
 
 //      statusCode  : 200,
@@ -149,6 +149,13 @@ class extends WebService {
 }
 ```
 ## `parse`
-Defaulting to [`JSON.parse()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse), this function is used to transform the HTTP request body completely read as a string, into an Object. 
+Defaulting to [`JSON.parse()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse), this function is used to transform the HTTP request body completely read as a string, into the `bodyParams` Object. 
 
 For SOAP services, some XML parser must be used here.
+
+## `keepBody`
+Normally, for `POST` / `PUT` / `PATCH` requests, `WebService` tries to read the whole body before proceeding `getRequest`, to make `bodyParams` available.
+
+In some cases, though, the business method must read it progressively, as a [Readable stream](https://nodejs.org/docs/latest/api/stream.html#readable-streams). To make this possible, the `WebService` must be configured with `keepBody` returning `true` in such cases.
+
+## `maxBodySize`
