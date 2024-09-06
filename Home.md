@@ -182,9 +182,9 @@ Normally, the business method invoked by `WebService` should return a serializab
 
 An exception is made for [Readable streams](https://nodejs.org/docs/latest/api/stream.html#readable-streams): they are piped directly to `this.http.response`, global `contentType` and `charset` are ignored.
 
-Naturally, any method may end with throwing an error instead of returning any result. If it's a special [http error](https://www.npmjs.com/package/http-errors), its meta information is used to construct the HTTP response.
+Instead of returning any result, a method may end with throwing an error. If it's a special [http error](https://www.npmjs.com/package/http-errors), its meta information is used to construct the HTTP response: the `statusCode` overrides any previously set; in case of falsy `expose` the `message` is replaced by the fixed status text. Any generic `Error` is wrapped up with the configured `createError`. Finally, if the method throws a value of some random type, it's first transformed into `Job.NotAnError` then treated the same as described above.
 
-Options from this section affect the way the business object result or error is written into the HTTP response [ServerResponse](https://nodejs.org/api/http.html#class-httpserverresponse).
+Further down this section, options affecting the response are described individually.
 
 ### `statusCode`
 The [response.statusCode](https://nodejs.org/docs/latest/api/http.html#responsestatuscode) set normally. To set a non standard value in a specific business method, `this.http.statusCode` is available:
