@@ -83,7 +83,8 @@ In this section, we present the complete example of a `WebService` constructor c
 const ws = new WebService (app, {
 
         name: 'myEndPoint',
-        location: '/my-end-point/',
+
+//      location: '/my-end-point/',
 // OR	test: http => http.path [0] === 'my-end-point',
 
 	methods: ['POST'],
