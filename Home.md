@@ -76,3 +76,41 @@ router.listen ()
 ```
 
 The same (easily replaced with another) winston logger will be used to track the router's lifecycle, including intercepted errors. Multiple virtual hosts can be added at once (not necessarily WebService instances, but everything capable of processing `response` objects).
+
+# Options Reference
+In this section, we present the complete example of a `WebService` constructor call
+```js
+const ws = new WebService (app, {
+
+        name: 'myEndPoint',
+        location: '/my-end-point/',
+// OR	test: http => http.path [0] === 'my-end-point',
+
+	methods: ['POST'],
+	
+//      request     : {},
+//      getRequest  : http => {...http.pathParams, ...http.searchParams, ...http.bodyParams},
+//      parse       : str => JSON.parse (str),        // for .bodyParams
+//      maxBodySize : 10 * 1024 * 1024
+//      pathMapping :       // `path` => `pathParams`, e. g. ([type, id]) => ({type, id})
+//      keepBody    :       // when NOT to read it, e. g. function () {return this.path [0] === '~raw'}
+
+//      statusCode  : 200
+//      charset     : 'utf-8'
+//      contentType :       // e. g. 'text/xml', 'application/soap+xml'
+//      stringify   : obj => JSON.stringify (obj),    // for .write ({...})
+//      createError : err => createError (500, err, {expose: false}),
+
+//	globals:    {},
+//	generators: {},
+//      pools:      {},
+//	on:         {},
+
+//      logger:     app.logger,
+
+//      maxLatency: Infinity, 
+//      maxPending: Infinity, 
+
+})
+```
+with each option described below. Here, lines commented out with explicit values show hard coded defaults; commented with _e. g._ — optional parameters; uncommented — mandatory ones.
