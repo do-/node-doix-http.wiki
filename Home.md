@@ -46,7 +46,7 @@ const ws     = new WebService (app, {name: 'ws', methods: ['GET']})
 const srv    = new http.Server ((_, res) => ws.process (res))
 srv.listen ({host, port})
 ```
-Start it up and check `http://127.0.0.1?8000/?type=echo`. The response body must be `{"type":"echo"}`. Add some more search parameters, watch them appear in the response.
+Start it up and check `http://127.0.0.1:8000/?type=echo`. The response body must be `{"type":"echo"}`. Add some more search parameters, watch them appear in the response.
 
 ### Plugged into a Router
 ```js
