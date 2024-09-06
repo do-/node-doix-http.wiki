@@ -230,4 +230,6 @@ In certain applications, may detect specific meta information and give away spec
 Options in this section work only with [`HttpRouter`](https://github.com/do-/node-protocol-agnostic-router/wiki/HttpRouter).
 ### `location` 
 Like [Apache httpd's `Location`](https://httpd.apache.org/docs/2.4/mod/core.html#location), 
-[nginx' `location`](https://nginx.org/en/docs/http/ngx_http_core_module.html#location) and similar directives. It may be a string or a regular expression. For a string valued `location`, the `pathBase` is set automatically.
+[nginx' `location`](https://nginx.org/en/docs/http/ngx_http_core_module.html#location) and similar directives. 
+
+It may be a string or a regular expression. For a string valued `location`, the `pathBase` is set automatically. Otherwise, the developer should set it explicitly.
