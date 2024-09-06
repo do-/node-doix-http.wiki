@@ -223,5 +223,5 @@ In certain applications, may detect specific meta information and give away spec
 ## Routing
 Options in this section work only with [`HttpRouter`](https://github.com/do-/node-protocol-agnostic-router/wiki/HttpRouter).
 ### `location` 
-Simirar to [Apache httpd's `Location`](https://httpd.apache.org/docs/2.4/mod/core.html#location), 
-[nginx' `location`](https://nginx.org/en/docs/http/ngx_http_core_module.html#location) and so on directive with a fixed URL path, without any wildcards.
+Like [Apache httpd's `Location`](https://httpd.apache.org/docs/2.4/mod/core.html#location), 
+[nginx' `location`](https://nginx.org/en/docs/http/ngx_http_core_module.html#location) and similar directives with a fixed URL path, without any wildcards.
