@@ -212,4 +212,10 @@ this.http.contentType = 'text/cryptic'
 ```
 
 ##### `charset`
-The `charset` option appended to the [Content-Type](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Type) header (including the default  `application/octet-stream`) and used to encode the `stringify` result.
+The `charset` option appended to the [Content-Type](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Type) header (including the default  `application/octet-stream`) and used to encode the `stringify` result. Better left `'utf-8'`.
+
+### Errors
+#### `createError`
+This function must translate a generic error into an [http error](https://www.npmjs.com/package/http-errors). By default, wraps it into [500 Internal Server Error](https://developer.mozilla.org/ru/docs/Web/HTTP/Status/500). 
+
+In certain applications, may detect specific meta information and give away special codes like [422 Unprocessable Content](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/422) for validation errors.
