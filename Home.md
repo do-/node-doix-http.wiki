@@ -38,6 +38,7 @@ const app    = new Application ({modules: {dir: {root}}, logger})
 // now, the service...
 ```
 ## Creating the Web Service
+Now, to make a simplest WS using the standard [http.Server](https://nodejs.org/docs/latest/api/http.html#class-httpserver), append the next two lines to the `index.js`:
 ### Standalone
 ```js
 // now, the service...
@@ -45,8 +46,7 @@ const ws     = new WebService (app, {name: 'ws', methods: ['GET']})
 const srv    = new http.Server ((_, res) => ws.process (res))
 srv.listen ({host, port})
 ```
-
-`http://127.0.0.1?8000/?type=echo`
+Start it up and check `http://127.0.0.1?8000/?type=echo`. The response body must be `{"type":"echo"}`. Add some more search parameters, watch them appear in the response.
 
 ### Plugged into a Router
 ```js
