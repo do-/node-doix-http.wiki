@@ -180,7 +180,7 @@ as shown above. That will be used to construct `this.http.pathParams`. By defaul
 ## Writing Response
 Normally, the business method invoked by `WebService` should return a serializable value (typically, a plain Object): in that case it's subject to `stringify` and output with `statusCode`, `contentType` and `charset`.
 
-An exception is made for [Readable streams](https://nodejs.org/docs/latest/api/stream.html#readable-streams): they are piped directly to `this.http.response`, global `contentType` and `charset` are ignored.
+An exception is made for binary content: [Buffers](https://nodejs.org/docs/latest/api/buffer.html#buffer) and [Readable streams](https://nodejs.org/docs/latest/api/stream.html#readable-streams). Here, `stringify` is skipped, the global `contentType` is ignored, and streams are [piped](https://nodejs.org/docs/latest/api/stream.html#readablepipedestination-options) directly into the `this.http.response`.
 
 Instead of returning any result, a method may end with throwing an error. If it's a special [http error](https://www.npmjs.com/package/http-errors), its meta information is used to construct the HTTP response: the `statusCode` overrides any previously set; in case of falsy `expose` the `message` is replaced by the fixed status text. Any generic `Error` is wrapped up with the configured `createError`. Finally, if the method throws a value of some random type, it's first transformed into `Job.NotAnError` then treated the same as described above.
 
@@ -196,8 +196,8 @@ this.http.statusCode = 201
 // this.http.response.statusCode = 201
 ```
 In case of error, it is overridden anyway.
-#### Non-Streaming Results
-Options listed here are applied to results not being [Readable streams](https://nodejs.org/docs/latest/api/stream.html#readable-streams) (in which case, `this.http.contentType` works too, but the global configured `contentType` is ignored in favor of the hardcoded `application/octet-stream`).
+#### Text Results
+Options listed here are applied to results not being [Buffers](https://nodejs.org/docs/latest/api/buffer.html#buffer) nor [Readable streams](https://nodejs.org/docs/latest/api/stream.html#readable-streams) (in which case, `this.http.contentType` works too, but the global configured `contentType` is ignored in favor of the hardcoded `application/octet-stream`).
 
 ##### `stringify`
 Defaulting to [`JSON.stringify()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify), this function is used to transform the value returned by the method (or, more precisely, `this.result` set by `doix`) into the string to be written as the HTTP response body.
