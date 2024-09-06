@@ -181,8 +181,19 @@ as shown above. That will be used to construct `this.http.pathParams`. By defaul
 Options from this section affect the way the business object result or error is written into the HTTP response [ServerResponse](https://nodejs.org/api/http.html#class-httpserverresponse).
 
 ### `statusCode`
-The [response.statusCode](https://nodejs.org/docs/latest/api/http.html#responsestatuscode) set normally. To set a non standard value in a specific method, `this.http.statusCode` is available:
+The [response.statusCode](https://nodejs.org/docs/latest/api/http.html#responsestatuscode) set normally. To set a non standard value in a specific business method, `this.http.statusCode` is available:
 ```js
 this.http.statusCode = 201
 ```
 In case of error, it is overridden anyway.
+
+### `contentType`
+The value of the [Content-Type](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Type) header unless set explicitly:
+
+```js
+this.http.contentType = 'text/cryptic'
+```
+or even
+```js
+this.http.response.setHeader ('content-type', 'application/warm').
+```
