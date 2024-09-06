@@ -26,7 +26,7 @@ The method name `getList` here is determined by the default [naming conventions]
 ### Start index.js
 In the directory where `npm init` was executed, create the file named `index.js` containing:
 ```js
-const root = '...', host = '127.0.0.1', port = 8000
+const root = '...', host = '127.0.0.1', port = 8000 // or read some config file
 
 const http          = require ('http')
 const winston       = require ('winston')
