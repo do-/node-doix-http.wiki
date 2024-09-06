@@ -41,7 +41,7 @@ const app    = new Application ({modules: {dir: {root}}, logger})
 Creating a [winston](https://github.com/winstonjs/winston) logger is required here, as it's used to automatically [watch on everyhing](https://github.com/do-/node-events-to-winston) in 'doix'.
 
 ## Creating the Web Service
-Now, to make a simplest WS using the standard [http.Server](https://nodejs.org/docs/latest/api/http.html#class-httpserver), append the next two lines to the `index.js`:
+Now, to make a simplest WS, append the next two lines to the `index.js`:
 ### Standalone
 ```js
 // now, the service...
@@ -54,14 +54,15 @@ Start it up and check `http://127.0.0.1:8000/?type=echo`. The response body must
 Add some more search parameters (but `id`, `action` and `part`, as they [affect](https://github.com/do-/node-doix/wiki/NamingConventions) selecting the method), watch them appear in the response. Try some `POST` requests with valid JSON as body: that content will be merged with parameters read from the URL string.
 
 ### Plugged into a Router
+In the example above, the bare standard [http.Server](https://nodejs.org/docs/latest/api/http.html#class-httpserver) just feeds incoming [http.ServerResponse](https://nodejs.org/docs/latest/api/http.html#class-httpserverresponse) instances to the [`ws.process`](https://github.com/do-/node-doix-http/wiki/WebService#process-response) method. That basically works, but to further develop such code in a maintainable way, one absolutely need to add here at least some logging and error handling.
+
 ```js
 // now, the service...
 const {HttpRouter}  = require ('protocol-agnostic-router')
 
-const router = new HttpRouter ({name: 'Roo', listen: {host, port}, logger})
+const router = new HttpRouter ({name: 'EndPoint', listen: {host, port}, logger})
 router.add (new WebService (app, {name: 'ws', location: '/api', methods: ['GET', 'POST']}))
 // maybe add some more, with different `location`s
 
 router.listen ()
-// now, check http://127.0.0.1?8000/api/?type=users
 ```
