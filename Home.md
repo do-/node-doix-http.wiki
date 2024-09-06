@@ -37,19 +37,18 @@ const logger = winston.createLogger ({transports: [new winston.transports.Consol
 const app    = new Application ({modules: {dir: {root}}, logger})
 // now, the service...
 ```
-##
-### Standalone Web Server
+## Creating the Web Service
+### Standalone
 ```js
 // now, the service...
 const ws     = new WebService (app, {name: 'ws', methods: ['GET']})
-
 const srv    = new http.Server ((_, res) => ws.process (res))
 srv.listen ({host, port})
-
-// now, check http://127.0.0.1?8000/?type=users
 ```
 
-### Multiple Virtual Hosts
+`http://127.0.0.1?8000/?type=echo`
+
+### Plugged into a Router
 ```js
 // now, the service...
 const {HttpRouter}  = require ('protocol-agnostic-router')
