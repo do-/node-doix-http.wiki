@@ -199,6 +199,9 @@ In case of error, it is overridden anyway.
 #### Non-Streaming Results
 Options listed here are applied to results not being [Readable streams](https://nodejs.org/docs/latest/api/stream.html#readable-streams) (in which case, `this.http.contentType` works too, but the global configured `contentType` is ignored in favor of the hardcoded `application/octet-stream`).
 
+##### `stringify`
+Defaulting to [`JSON.stringify()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify), this function is used to transform the value returned by the method (or, more precisely, `this.result` set by `doix`) into the string to be written as the HTTP response body.
+
 ##### `contentType`
 The value of the [Content-Type](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Type) header unless set explicitly:
 
@@ -209,4 +212,4 @@ this.http.contentType = 'text/cryptic'
 ```
 
 ##### `charset`
-The `charset` option appended to the [Content-Type](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Type) header, including the default  `application/octet-stream`.
+The `charset` option appended to the [Content-Type](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Type) header (including the default  `application/octet-stream`) and used to encode the `stringify` result.
