@@ -187,17 +187,19 @@ Instead of returning any result, a method may end with throwing an error. If it'
 As lasts resorts, the application developer can use [`this.http.write*`](https://github.com/do-/node-http-server-tools/wiki#writing-results) methods or, eventually, the raw [`this.http.response`](https://nodejs.org/docs/latest/api/http.html#class-httpserverresponse).
 
 Further down this section, options affecting the response are described individually.
-
-### `statusCode`
-The [response.statusCode](https://nodejs.org/docs/latest/api/http.html#responsestatuscode) set normally. To set a non standard value in a specific business method, `this.http.statusCode` is available:
+### Normal Results (Not Errors)
+#### `statusCode`
+The default [response.statusCode](https://nodejs.org/docs/latest/api/http.html#responsestatuscode). To set a non standard value in a specific business method, `this.http.statusCode` is available:
 ```js
 this.http.statusCode = 201
 // TIMTOWTDI
 // this.http.response.statusCode = 201
 ```
 In case of error, it is overridden anyway.
+#### Non-Streaming Results
+Options listed here are applied to results not being [Readable streams](https://nodejs.org/docs/latest/api/stream.html#readable-streams) (in which case, `this.http.contentType` works too, but the global configured `contentType` is ignored in favor of the hardcoded `application/octet-stream`).
 
-### `contentType`
+##### `contentType`
 The value of the [Content-Type](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Type) header unless set explicitly:
 
 ```js
@@ -206,7 +208,5 @@ this.http.contentType = 'text/cryptic'
 // this.http.response.setHeader ('content-type', 'application/warm')
 ```
 
-or the method returns a [Readable stream](https://nodejs.org/docs/latest/api/stream.html#readable-streams) (in which case, `this.http.contentType` works too, but the global configured `contentType` is ignored in favor of the hardcoded `application/octet-stream`).
-
-### `charset`
-The `charset` option appended to the [Content-Type](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Type) header unless the return value is a a [Readable stream](https://nodejs.org/docs/latest/api/stream.html#readable-streams).
+##### `charset`
+The `charset` option appended to the [Content-Type](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Type) header, including the default  `application/octet-stream`.
