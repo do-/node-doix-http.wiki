@@ -49,7 +49,9 @@ const ws  = new WebService (app, {name: 'ws', methods: ['GET', 'POST']})
 const srv = new http.Server ((_, res) => ws.process (res))
 srv.listen ({host, port})
 ```
-Start it up and check `http://127.0.0.1:8000/?type=echo`. The response body must be `{"type":"echo"}`. Add some more search parameters, watch them appear in the response. Try some `POST` requests with valid JSON as body: that content will be merged with parameters read from the URL string.
+Start it up and check `http://127.0.0.1:8000/?type=echo`. The response body must be `{"type":"echo"}`. The `type` value refers to the module name. Without it, you'll obtain the `[500 Internal Server Error](https://developer.mozilla.org/ru/docs/Web/HTTP/Status/500)`.
+
+Add some more search parameters (but `id`, `action` and `part`, as they affect selecting the method), watch them appear in the response. Try some `POST` requests with valid JSON as body: that content will be merged with parameters read from the URL string.
 
 ### Plugged into a Router
 ```js
