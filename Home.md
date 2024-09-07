@@ -288,3 +288,11 @@ This is the maximal number of requests to be handled at a time. With `maxPending
 At any time:
 * `ws.pending` is the [Set](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set) of all [Jobs](https://github.com/do-/node-doix/wiki/Job) in progress;
 * `ws.capacity` is the number of requests possible to take (`Infinity` if `maxPending` is not set).
+
+## Context Injection
+### `globals`
+Entries of this object will be copied into `this` [Job](https://github.com/do-/node-doix/wiki/Job) instance upon its creation. For example,
+```js
+globals: {wsdl: MyWSDL},
+```
+make `this.wsdl` available when executing each business method. As [Application](https://github.com/do-/node-doix/wiki/Application)'s `globals` are too applied, it worth mention here only variables specific for this service.
