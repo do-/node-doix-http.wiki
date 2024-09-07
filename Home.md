@@ -246,7 +246,7 @@ The `charset` option appended to the [Content-Type](https://developer.mozilla.or
 #### `createError`
 This function must translate a generic [Error](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error) object into an [http error](https://www.npmjs.com/package/http-errors). By default, wraps it into [500 Internal Server Error](https://developer.mozilla.org/ru/docs/Web/HTTP/Status/500). 
 
-In certain applications, may detect specific meta information and give away special codes like [422 Unprocessable Content](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/422) for validation errors.
+In certain applications, it may detect specific meta-information and set special status codes such as [422 Unprocessable Content](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/422) for validation errors.
 
 ## Workflow Extension Points
 ### `on` 
@@ -259,13 +259,13 @@ This [JobSource](https://github.com/do-/node-doix/wiki/JobSource) option is a ba
 | `'end'` | `this.result` | Result rewriting |
 | `'error'` | `this.error` | Error rewriting |
 
-Particularly, the `'end'` handler may change `this.result` adding some meta information: in that case, the corrected value will be subject to `stringify` instead of the original business method result.
+In particular, the `'end'` handler can modify `this.result` by adding some meta information: in this case, the corrected value will be subject to `stringify` instead of the original business method result.
 
-Unlike for standard [Events](https://nodejs.org/docs/latest/api/events.html#events), here, handlers can be asynchronous. For instance, the [doix-http-cookie-redis](https://github.com/do-/node-doix-http-cookie-redis) addon asynchronously fetches session data from an external resource on `'init'` and stores it back at `'end'`.
+Unlike the standard [Events](https://nodejs.org/docs/latest/api/events.html#events), handlers can be asynchronous here. For example, the [doix-http-cookie-redis](https://github.com/do-/node-doix-http-cookie-redis) addon asynchronously fetches session data from an external resource at `'init'` and stores it back at `'end'`.
 
-Multiple asynchronous handlers for one event are executed with [Promise.all](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/all), they cannot depend one on another. For example, adding a second `'end'` handler rewriting `this.result` will make the outcome unpredictable.
+Multiple asynchronous handlers for an event are executed with [Promise.all](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/all), they cannot depend on each other. For example, adding a second `'end'` handler that rewrites `this.result` will make the result unpredictable.
 
-To ensure the execution order for `'init'`, `'end'` and `'error'` events, one may opt to rewrite the corresponding [methods](https://github.com/do-/node-doix-http/wiki/WebService#onjobinit-job) instead of configuring handlers.
+To ensure the order of execution for `'init'`, `'end'` and `'error'` events, you can rewrite the corresponding [methods](https://github.com/do-/node-doix-http/wiki/WebService#onjobinit-job) instead of configuring handlers.
 
 ## Routing
 Options in this section work only with [`HttpRouter`](https://github.com/do-/node-protocol-agnostic-router/wiki/HttpRouter).
@@ -273,26 +273,26 @@ Options in this section work only with [`HttpRouter`](https://github.com/do-/nod
 Like [Apache httpd's `Location`](https://httpd.apache.org/docs/2.4/mod/core.html#location), 
 [nginx' `location`](https://nginx.org/en/docs/http/ngx_http_core_module.html#location) and similar directives. 
 
-It may be a string or a regular expression. For a string valued `location`, the `pathBase` is set automatically. Otherwise, the developer should set it explicitly.
+This can be a string or a regular expression. For a `location` given as a string, the `pathBase` is set automatically. Otherwise, the developer should set it explicitly.
 
 ### `test` 
 This function, if set, receives each [request](https://nodejs.org/docs/latest/api/http.html#class-httpclientrequest) incoming to the router and must return a Boolean value indicating whether the WebService accepts the message for processing. This is a more flexible alternative to `location`.
 
 ## Bandwidth Control
 ### `maxLatency`
-This option may (and should) be set to a finite positive number indicating the maximal time to wait for the business method to return a response, in milliseconds. When the time is out without a result returned, an error is thrown.
+This option can (and should) be set to a finite positive number indicating the maximum time to wait for the business method to return a response, in milliseconds. If the time expires without a result being returned, an error is thrown.
 
-Specifically, for Web UI back end services, it's good idea to set `maxLatency: 10000`. Staring at a Web form stalled for 10 seconds, any user feels the server is dead anyway.
+For web UI backend services in particular, it's a good idea to set `maxLatency: 10000`. Staring at a web form that is stuck for 10 seconds will make any user think the server is dead anyway.
 
 ### `maxPending`
-This is the maximal number of requests to be handled at a time. With `maxPending` requests in process, an attempt to take another one ends with a `JobSource.OverflowError`.
+This is the maximum number of requests to handle simultaneously. With `maxPending` requests in process, an attempt to take another will result in a `JobSource.OverflowError'.
 
 At any time:
 * `ws.pending` is the [Set](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set) of all [Jobs](https://github.com/do-/node-doix/wiki/Job) in progress;
-* `ws.capacity` is the number of requests possible to take (`Infinity` if `maxPending` is not set).
+* `ws.capacity` is the number of requests that can be accepted immediately (`Infinity` if `maxPending` is not set).
 
 ## Context Injection
-Each option in this section has a counterpart in [Application](https://github.com/do-/node-doix/wiki/Application). Application's defaults are inherited, only specific variables have to be set for each service.
+Every option in this section has a counterpart in [Application](https://github.com/do-/node-doix/wiki/Application). The application's defaults are inherited, only specific variables need to be set for each service.
 
 ### `globals`
 Entries of this object will be copied into `this` [Job](https://github.com/do-/node-doix/wiki/Job) instance upon its creation. For example,
@@ -327,7 +327,7 @@ getList: async function () {
   return db.getArray ('SELECT * FROM my_table')
 }
 ```
-## Miscellanous
+## Miscellaneous
 ### `logger`
 The [winston](https://github.com/winstonjs/winston) logger used to automatically [track](https://github.com/do-/node-events-to-winston) the WebService lifecycle. Defaults to one used by the hosting [Application](https://github.com/do-/node-doix/wiki/Application).
 
