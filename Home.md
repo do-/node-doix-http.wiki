@@ -122,7 +122,7 @@ Here,
   * explicit values (like for `maxBodySize`) show hardcoded defaults; 
   * second comments with _e. g._ (see `pathMapping`) suggest some usable values where no default is set.
 
-Hereafter, each option is described individually.
+Next, each option is described individually.
 
 ## Core
 ### `name`
