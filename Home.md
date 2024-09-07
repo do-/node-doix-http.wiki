@@ -253,9 +253,9 @@ This [JobSource](https://github.com/do-/node-doix/wiki/JobSource) option is a ba
 | `'end'` | `this.result` | Result rewriting |
 | `'error'` | `this.error` | Error rewriting |
 
-For example, the `'end'` handler may change `this.result` adding some meta information: in that case, the corrected value will be subject to `stringify` instead of the original business method result.
+Particularly, the `'end'` handler may change `this.result` adding some meta information: in that case, the corrected value will be subject to `stringify` instead of the original business method result.
 
-Unlike for standard [Events](https://nodejs.org/docs/latest/api/events.html#events), here, handlers can be asynchronous (and, so, await data fetched from outer sources, if needed). Multiple asynchronous handlers for one event are executed with [Promise.all](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/all), they cannot depend one on another.
+Unlike for standard [Events](https://nodejs.org/docs/latest/api/events.html#events), here, handlers can be asynchronous (and, so, await data fetched from outer sources, if needed). Multiple asynchronous handlers for one event are executed with [Promise.all](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/all), they cannot depend one on another. For example, addind a second `'end'` handler rewriting `this.result` will make the outcome unpredictable.
 
 To ensure the execution order for `'init'`, `'end'` and `'error'` events, one may opt to rewrite the corresponding [methods](https://github.com/do-/node-doix-http/wiki/WebService#onjobinit-job) instead of configuring handlers.
 
