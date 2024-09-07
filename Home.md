@@ -141,8 +141,8 @@ Simply put, the technical name to appear in logs.
 The mandatory non empty array of [HTTP request methods](https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods), uppercase, to detect requests subject to be closed with [405 Method Not Allowed](https://developer.mozilla.org/ru/docs/Web/HTTP/Status/405) without any further processing.
 
 ## Reading Request
-Options from this section affect the way the object later visible as `this.request` is constructed from the incoming HTTP message.
-Other than that, the application code may operate on the [HttpRequestContext](https://github.com/do-/node-http-server-tools) instance `this.http`, specifically:
+Options from this section affect the way the object visible as `this.request` is constructed from the incoming HTTP message.
+In addition, the application code can operate on the [HttpRequestContext](https://github.com/do-/node-http-server-tools) instance `this.http`, specifically:
 
 * `this.http.request`: the original [ClientRequest](https://nodejs.org/api/http.html#class-httpclientrequest);
 * `this.http.url`: the reconstructed [URL](https://nodejs.org/api/url.html);
@@ -151,17 +151,17 @@ Other than that, the application code may operate on the [HttpRequestContext](ht
 * `this.http.bodyText`: the same, as a string.
 
 ### `request`
-The content of this object, empty by default, will be used as a base for every `this.request`, with le lowest priority.
+The content of this object, which is empty by default, is copied into every `this.request`, with the lowest priority.
 
 ### `getRequest`
 This function with the [HttpRequestContext](https://github.com/do-/node-http-server-tools/wiki#reading-incoming-data) argument merges parameters read from three different HTTP request parts into one object.
 
-One may use it, say, to restrict the source of input
+You can use it, for example, to restrict the source of the input.
 ```js
 getRequest: http => http.bodyParams, // the URL will be ignored
 ```
 
-Instead of setting this option, one may rewrite the eponymous method, which may be handy to add new parameter sources:
+Instead of setting this option, you can rewrite the method of the same name, which can be useful for adding new parameter sources:
 ```js
 class extends WebService {
   getRequest (http) {
@@ -173,27 +173,27 @@ class extends WebService {
 }
 ```
 ### `parse`
-Defaulting to [`JSON.parse()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse), this function is used to transform the HTTP request body completely read as a string, into the `bodyParams` Object. 
+This function, which defaults to [`JSON.parse()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse) is used to convert the HTTP request body, which is read completely as a string, into the `.bodyParams' object. 
 
-For SOAP services, some XML parser must be used here.
+For SOAP services, an XML parser must be used here.
 
-In some cases, the developer may opt to set it to an empty function an to operate on `this.http.bodyText` or `this.http.body` directly.
+In some cases, the developer may choose to set it to an empty function and operate directly on `this.http.bodyText` or `this.http.body`.
 
 ### `keepBody`
-Normally, for `POST` / `PUT` / `PATCH` requests, `WebService` tries to read the whole body before proceeding `getRequest`, to make `bodyParams` available.
+Normally, for `POST` / `PUT` / `PATCH` requests, `WebService` tries to read the whole body before continuing with `getRequest`, to make `bodyParams` available.
 
-In some cases, though, the business method must read it progressively, as a [Readable stream](https://nodejs.org/docs/latest/api/stream.html#readable-streams). To make it possible, the `WebService` must be configured with `keepBody` returning `true` in such cases. Then, even for for `POST` / `PUT` / `PATCH` `this.http.bodyText` will be `''` and `this.http.bodyParams` — `{}`.
+In some cases, however, the business method needs to read it progressively, as a [Readable stream](https://nodejs.org/docs/latest/api/stream.html#readable-streams). To make this possible, the `WebService` must be configured with `keepBody` returning `true` in such cases. Then, even for for `POST` / `PUT` / `PATCH` `this.http.bodyText` will be `''` and `this.http.bodyParams` — `{}`.
 
 ### `maxBodySize`
-If the request has the body and reading it is not prevented, its length, in bytes, must not exceed `maxBodySize`, 10 Mb by default. Otherwise, [413 Content Too Large](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/413) is thrown.
+If the request has the body and reading it is not prevented, its length, in bytes, must not exceed `maxBodySize`, which is 10 Mb by default. Otherwise, [413 Content Too Large](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/413) will be thrown.
 
 ### `pathBase`
-If the WebService is colocated with several others and receives only requests which URLs have a common prefix, one may want to exclude it from the application's visibllity. Consider a URL like `http://127.0.0.1/api/v.1.0.1/users/1`: the `api/v.1.0.1` part here is, probably subject to each environment configuration while `users/1` carries the business valuable data.
+If the WebService is co-located with several others and only receives requests whose URLs start with a fixed prefix, you may want to exclude it from the application's visibility. Consider a URL like `http://127.0.0.1/api/v.1.0.1/users/1`: the `api/v.1.0.1` part here is likely to be subject to any environment configuration while `users/1` carries the business data.
 
-By setting `pathBase` to `2` in that case, we limit `path` to `['users', '1']`. Neither will the API version pollute the `pathParams` (if any, see right below).
+By setting `pathBase` to `2` in this case, we restrict `path` to `['users', '1']`. Also, the API version will not pollute the `pathParams` (if any, see right below).
 
 ### `pathMapping`
-Unlike in widely known REST inspired frameworks, `doix-http` doesn't map URLs to individual methods using global [NamingConventions](https://github.com/do-/node-doix/wiki/NamingConventions) instead. It's though possible to use a common RESTful-like pattern, by, say, reading the `type` parameter from the root part of the [URL pathname](https://developer.mozilla.org/en-US/docs/Web/API/URL/pathname) and 'id' from the next one (if present). To do this, one should configure 
+Unlike many well-known RESTful frameworks, `doix-http` doesn't map URLs to individual methods using global [NamingConventions](https://github.com/do-/node-doix/wiki/NamingConventions) instead. However, it's possible to use a common REST-like pattern, e.g. by, reading the `type` parameter from the root part of the [URL pathname](https://developer.mozilla.org/en-US/docs/Web/API/URL/pathname) and 'id' from the next one (if any). To do this, you should configure 
 ```js
 pathMapping: ([type, id]) => ({type, id})
 ```
