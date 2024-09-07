@@ -62,7 +62,7 @@ There are lots of solutions to the above problems. Here, we'll stick with one of
 npm install protocol-agnostic-router
 ```
 
-That done, we can rewrite our script as
+That done, we can rewrite the ending of our script as
 
 ```js
 // now, the service...
@@ -332,10 +332,10 @@ getList: async function () {
 The [winston](https://github.com/winstonjs/winston) logger used to automatically [track](https://github.com/do-/node-events-to-winston) the WebService lifecycle. Defaults to one used by the hosting [Application](https://github.com/do-/node-doix/wiki/Application).
 
 # See also
-Most of the `WebService`'s functionality is implemented via the [`HttpRequestContext`](https://github.com/do-/node-http-server-tools/wiki) class, that may be used on its own.
-
 This library features [`CookieSession`](https://github.com/do-/node-doix-http/wiki/CookieSession): a companion class for `WebService`, base for implementing [cookie](https://developer.mozilla.org/en-US/docs/Web/HTTP/Cookies) related session workflows, such as [`doix-http-cookie-redis`](https://github.com/do-/node-doix-http-cookie-redis) and [`doix-http-cookie-jwt`](https://github.com/do-/node-doix-http-cookie-jwt).
 
-Very few Web Services can be made without using database servers. The [`doix-db`](https://github.com/do-/node-doix-db/wiki) module offers an API that can be pretty helpful to deal with relational databases.
+Most of the `WebService`'s functionality is implemented via the [`HttpRequestContext`](https://github.com/do-/node-http-server-tools/wiki) class, that may be used on its own.
+
+Very few Web services can be developed without interaction with database servers. The [`doix-db`](https://github.com/do-/node-doix-db/wiki) module offers an API that can be pretty helpful to deal with relational databases.
 
 To delve deeper into the topic of `doix` applications, modules, jobs, resources etc., consider using the [core framework](https://github.com/do-/node-doix/wiki) documentation.
