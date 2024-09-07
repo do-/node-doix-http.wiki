@@ -103,15 +103,22 @@ const ws = new WebService (app, {
 //      stringify   : obj => JSON.stringify (obj),    // for .write ({...})
 //      createError : err => createError (500, err, {expose: false}),
 
+//	on:         {
+//        init:    [],
+//        end:     [
+//          // e. g. async function () {this.result = this.result ?? {}}
+//        ],
+//        error:   [],
+//        finish:  [],
+//      },
+
+//      maxLatency: Infinity,
+//      maxPending: Infinity,
+
 //	globals:    {},
 //	generators: {},
 //      pools:      {},
-//	on:         {},
-
 //      logger:     app.logger,
-
-//      maxLatency: Infinity, 
-//      maxPending: Infinity, 
 
 })
 ```
