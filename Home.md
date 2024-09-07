@@ -257,6 +257,8 @@ For example, the `'end'` handler may change `this.result` adding some meta infor
 
 Unlike for standard [Events](https://nodejs.org/docs/latest/api/events.html#events), here, handlers can be asynchronous (and, so, await data fetched from outer sources, if needed). Multiple asynchronous handlers for one event are executed with [Promise.all](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/all), they cannot depend one on another.
 
+To ensure the execution order for `'init'`, `'end'` and `'error'` events, one may opt to rewrite the corresponding [methods](https://github.com/do-/node-doix-http/wiki/WebService#onjobinit-job) instead of configuring handlers.
+
 ## Routing
 Options in this section work only with [`HttpRouter`](https://github.com/do-/node-protocol-agnostic-router/wiki/HttpRouter).
 ### `location` 
