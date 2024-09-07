@@ -19,9 +19,9 @@ module.exports = {
   },
 }
 ```
-The method name `getList` here is determined by the default [naming conventions](https://github.com/do-/node-doix/wiki/NamingConventions). Feel free to to alter it as needed.
+Here, `this` is an instance of `doix` [`Job`](https://github.com/do-/node-doix/wiki/Job), so `this.request` is the collection of all incoming parameters (loosely based on [PHP's `$_REQUEST`](https://www.php.net/manual/en/reserved.variables.request.php)).
 
-`this.request` is the part of the `doix` [`Job`](https://github.com/do-/node-doix/wiki/Job) API.
+The method name `getList` here is determined by the default [naming conventions](https://github.com/do-/node-doix/wiki/NamingConventions). Feel free to to alter it as needed.
 
 ### Start index.js
 In the directory where `npm init` was executed, create the file named `index.js` containing:
