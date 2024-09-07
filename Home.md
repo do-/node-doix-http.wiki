@@ -105,6 +105,7 @@ const ws = new WebService (app, {
 
 //	on:         {
 //        init:    [],
+//        start:   [],
 //        end:     [
 //          // e. g. async function () {this.result = this.result ?? {}}
 //        ],
@@ -240,6 +241,21 @@ The `charset` option appended to the [Content-Type](https://developer.mozilla.or
 This function must translate a generic [Error](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error) object into an [http error](https://www.npmjs.com/package/http-errors). By default, wraps it into [500 Internal Server Error](https://developer.mozilla.org/ru/docs/Web/HTTP/Status/500). 
 
 In certain applications, may detect specific meta information and give away special codes like [422 Unprocessable Content](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/422) for validation errors.
+
+## Workflow Extension Points
+### `on` 
+This [JobSource](https://github.com/do-/node-doix/wiki/JobSource) option is a bag of lists of additional handlers that the WebService assigns for  [events](https://github.com/do-/node-doix/wiki/Job#events) occurring during the [Job](https://github.com/do-/node-doix/wiki/Job) lifecycle. Specifically:
+
+| Event | New properties available | Possible use | 
+| - | - | - |
+| `'init'` | `this.http` | Custom parsing / validation |
+| `'start'` | `this.method`, `this.user` | Security checks |
+| `'end'` | `this.result` | Result rewriting |
+| `'error'` | `this.error` | Error rewriting |
+
+For example, the `'end'` handler may change `this.result` adding some meta information: in that case, the corrected value will be subject to `stringify` instead of the original business method result.
+
+Unlike for standard [Events](https://nodejs.org/docs/latest/api/events.html#events), here, handlers can be asynchronous (and, so, await data fetched from outer sources, if needed). Multiple asynchronous handlers for one event are executed with [Promise.all](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/all), they cannot depend one on another.
 
 ## Routing
 Options in this section work only with [`HttpRouter`](https://github.com/do-/node-protocol-agnostic-router/wiki/HttpRouter).
