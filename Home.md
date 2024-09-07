@@ -275,3 +275,12 @@ It may be a string or a regular expression. For a string valued `location`, the 
 
 ### `test` 
 This function, if set, receives each [request](https://nodejs.org/docs/latest/api/http.html#class-httpclientrequest) incoming to the router and must return a Boolean value indicating whether the WebService accepts the message for processing. This is a more flexible alternative to `location`.
+
+## Bandwidth Control
+### `maxLatency`
+This option may (and should) be set to a finite positive number indicating the maximal time to wait for the business method to return a response, in milliseconds. When the time is out without a result returned, an error is thrown.
+
+Specifically, for Web UI back end services, it's good idea to set `maxLatency: 10000`. Staring at a Web form stalled for 10 seconds, any user feels the server is dead anyway.
+
+### `maxPending`
+This is the maximal number of requests to be handled at a time. With `maxPending` requests in process, an attempt to take another one ends with a `JobSource.OverflowError`.
