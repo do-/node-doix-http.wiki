@@ -295,4 +295,10 @@ Entries of this object will be copied into `this` [Job](https://github.com/do-/n
 ```js
 globals: {wsdl: MyWSDL},
 ```
-make `this.wsdl` available when executing each business method. As [Application](https://github.com/do-/node-doix/wiki/Application)'s `globals` are too applied, it worth mention here only variables specific for this service.
+makes `this.wsdl` available when executing each business method. As [Application](https://github.com/do-/node-doix/wiki/Application)'s `globals` are too applied, it worth mention here only variables specific for this service.
+
+### `generators`
+Similar to `globals`, this option contains no-arguments functions called to generate values for eponymous properties of `this`. Typically, they are used for one-off random values:
+```js
+generators: {noCache: Math.random ()},
+```
