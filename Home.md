@@ -225,13 +225,13 @@ this.http.statusCode = 201
 ```
 In case of error, it is overridden anyway.
 #### Serializable Results
-Options listed here are applied to results not being [Buffers](https://nodejs.org/docs/latest/api/buffer.html#buffer) nor [Readable streams](https://nodejs.org/docs/latest/api/stream.html#readable-streams)
+The options listed here apply to results that are neither [Buffers](https://nodejs.org/docs/latest/api/buffer.html#buffer) nor [Readable streams](https://nodejs.org/docs/latest/api/stream.html#readable-streams)
 
 ##### `stringify`
-Defaulting to [`JSON.stringify()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify), this function is used to transform the value returned by the method (or, more precisely, `this.result` set by `doix`) into the string to be written as the HTTP response body.
+This function, which defaults to [`JSON.stringify()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify), this function is used to convert the value returned by the method (or, more precisely, `this.result` set by `doix`) into the string to be written as the HTTP response body.
 
 ##### `contentType`
-The value of the [Content-Type](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Type) header unless set explicitly:
+The [Content-Type](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Type) header value, unless explicitly set:
 
 ```js
 this.http.contentType = 'text/cryptic'
