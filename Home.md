@@ -41,7 +41,7 @@ const app    = new Application ({modules: {dir: {root}}, logger})
 Creating a [winston](https://github.com/winstonjs/winston) logger is required here, as `doix` uses it to automatically [watch on everyhing](https://github.com/do-/node-events-to-winston).
 
 ## Creating the Web Service
-Now, to make a simplest WS, append the next two lines to the `index.js`:
+Now, to make a simplest WS, append the next lines to the `index.js`:
 ### Standalone
 ```js
 // now, the service...
@@ -49,7 +49,7 @@ const ws  = new WebService (app, {name: 'ws', methods: ['GET', 'POST']})
 const srv = new http.Server ((_, res) => ws.process (res))
 srv.listen ({host, port})
 ```
-Start it up and check `http://127.0.0.1:8000/?type=echo`. The response body must be `{"type":"echo"}`. The `type` value refers to the module name. Without it, you'll obtain the [500 Internal Server Error](https://developer.mozilla.org/ru/docs/Web/HTTP/Status/500).
+Start it up and check `http://127.0.0.1:8000/?type=echo`. The response body must be `{"type":"echo"}`. The `type` value refers to the module name (so, the file name `'Echo.js'`). Without it, you'll obtain the [500 Internal Server Error](https://developer.mozilla.org/ru/docs/Web/HTTP/Status/500).
 
 Add some more search parameters (but `id`, `action` and `part`, as they [affect](https://github.com/do-/node-doix/wiki/NamingConventions) selecting the method), watch them appear in the response. Try some `POST` requests with valid JSON as body: that content will be merged with parameters read from the URL string.
 
