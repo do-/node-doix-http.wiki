@@ -332,7 +332,7 @@ getList: async function () {
 The [winston](https://github.com/winstonjs/winston) logger used to automatically [track](https://github.com/do-/node-events-to-winston) the WebService lifecycle. Defaults to one used by the hosting [Application](https://github.com/do-/node-doix/wiki/Application).
 
 # See also
-This library features [`CookieSession`](https://github.com/do-/node-doix-http/wiki/CookieSession): a companion class for `WebService`, base for implementing [cookie](https://developer.mozilla.org/en-US/docs/Web/HTTP/Cookies) related session workflows, such as [doix-http-cookie-redis](https://github.com/do-/node-doix-http-cookie-redis) and [doix-http-cookie-jwt](https://github.com/do-/node-doix-http-cookie-jwt).
+This library features [`CookieSession`](https://github.com/do-/node-doix-http/wiki/CookieSession): a companion class for `WebService`, base for implementing [cookie](https://developer.mozilla.org/en-US/docs/Web/HTTP/Cookies) related session workflows, such as [`doix-http-cookie-redis`](https://github.com/do-/node-doix-http-cookie-redis) and [`doix-http-cookie-jwt`](https://github.com/do-/node-doix-http-cookie-jwt).
 
 Very few Web Services can be made without using database servers. The [`doix-db`](https://github.com/do-/node-doix-db/wiki) module offers an API that can be pretty helpful to deal with relational databases.
 
