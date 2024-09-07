@@ -78,7 +78,7 @@ router.listen ()
 The same (easily replaced with another) winston logger will be used to track the router's lifecycle, including intercepted errors. Multiple virtual hosts can be added at once (not necessarily WebService instances, but everything capable of processing `response` objects).
 
 # Options Reference
-Having shown the very basic case of `WebService` somehow working, now we present the complete example of its constructor call with all possible options:
+Having shown the very basic case of `WebService` somehow working, now we present the complete example of its constructor call with all possible options (most of which belong to either [JobSource](https://github.com/do-/node-doix/wiki/JobSource) or [HttpRequestContext](https://github.com/do-/node-http-server-tools/wiki)):
 ```js
 const ws = new WebService (app, {
 
