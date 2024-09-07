@@ -332,10 +332,10 @@ getList: async function () {
 The [winston](https://github.com/winstonjs/winston) logger used to automatically [track](https://github.com/do-/node-events-to-winston) the WebService lifecycle. Defaults to one used by the hosting [Application](https://github.com/do-/node-doix/wiki/Application).
 
 # See also
-This library features [`CookieSession`](https://github.com/do-/node-doix-http/wiki/CookieSession): a companion class for `WebService`, base for implementing [cookie](https://developer.mozilla.org/en-US/docs/Web/HTTP/Cookies) related session workflows, such as [`doix-http-cookie-redis`](https://github.com/do-/node-doix-http-cookie-redis) and [`doix-http-cookie-jwt`](https://github.com/do-/node-doix-http-cookie-jwt).
+This library provides [`CookieSession`](https://github.com/do-/node-doix-http/wiki/CookieSession): a companion class to `WebService`, the base for implementing [cookie](https://developer.mozilla.org/en-US/docs/Web/HTTP/Cookies) related session workflows, such as [`doix-http-cookie-redis`](https://github.com/do-/node-doix-http-cookie-redis) and [`doix-http-cookie-jwt`](https://github.com/do-/node-doix-http-cookie-jwt).
 
-Most of the `WebService`'s functionality is implemented via the [`HttpRequestContext`](https://github.com/do-/node-http-server-tools/wiki) class, that may be used on its own.
+Most of the `WebService`'s functionality is implemented via the [`HttpRequestContext`](https://github.com/do-/node-http-server-tools/wiki) class, which can be used alone.
 
-Very few Web services can be developed without interaction with database servers. The [`doix-db`](https://github.com/do-/node-doix-db/wiki) module offers an API that can be pretty helpful to deal with relational databases.
+Very few Web services can be developed without interaction with database servers. The [`doix-db`](https://github.com/do-/node-doix-db/wiki) module offers an API that can be quite helpful when dealing with relational databases.
 
 To delve deeper into the topic of `doix` applications, modules, jobs, resources etc., consider using the [core framework](https://github.com/do-/node-doix/wiki) documentation.
