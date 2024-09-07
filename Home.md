@@ -4,13 +4,13 @@
 In this section, a trivial sample echo service is used to illustrate some of the framework's basic concepts. 
 
 ## Prerequisites
-### Install
+### Installation
 First, as usual:
 ```
 npm init
 npm install doix-http
 ```
-### Writing the Application Code
+### Application Code
 Next, create a module that implements the necessary business logic. Make a directory, it's path will be referred as `root`. Put a file called `${root}/Echo.js` in there:
 ```js
 module.exports = {
