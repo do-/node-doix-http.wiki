@@ -261,7 +261,9 @@ This [JobSource](https://github.com/do-/node-doix/wiki/JobSource) option is a ba
 
 Particularly, the `'end'` handler may change `this.result` adding some meta information: in that case, the corrected value will be subject to `stringify` instead of the original business method result.
 
-Unlike for standard [Events](https://nodejs.org/docs/latest/api/events.html#events), here, handlers can be asynchronous (and, so, await data fetched from outer sources, if needed). Multiple asynchronous handlers for one event are executed with [Promise.all](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/all), they cannot depend one on another. For example, addind a second `'end'` handler rewriting `this.result` will make the outcome unpredictable.
+Unlike for standard [Events](https://nodejs.org/docs/latest/api/events.html#events), here, handlers can be asynchronous. For instance, the [doix-http-cookie-redis](https://github.com/do-/node-doix-http-cookie-redis) addon asynchronously fetches session data from an external resource on `'init'` and stores it back at `'end'`.
+
+Multiple asynchronous handlers for one event are executed with [Promise.all](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/all), they cannot depend one on another. For example, adding a second `'end'` handler rewriting `this.result` will make the outcome unpredictable.
 
 To ensure the execution order for `'init'`, `'end'` and `'error'` events, one may opt to rewrite the corresponding [methods](https://github.com/do-/node-doix-http/wiki/WebService#onjobinit-job) instead of configuring handlers.
 
@@ -328,3 +330,8 @@ getList: async function () {
 ## Miscellanous
 ### `logger`
 The [winston](https://github.com/winstonjs/winston) logger used to automatically [track](https://github.com/do-/node-events-to-winston) the WebService lifecycle. Defaults to one used by the hosting [Application](https://github.com/do-/node-doix/wiki/Application).
+
+# See also
+This library features [`CookieSession`](https://github.com/do-/node-doix-http/wiki/CookieSession): a companion class for `WebService`, base for implementing [cookie](https://developer.mozilla.org/en-US/docs/Web/HTTP/Cookies) related session workflows, such as [doix-http-cookie-redis](https://github.com/do-/node-doix-http-cookie-redis) and [doix-http-cookie-jwt](https://github.com/do-/node-doix-http-cookie-jwt).
+
+To learn more about `doix` applications, modules, jobs etc., consider using the [core framework](https://github.com/do-/node-doix/wiki) documentation.
