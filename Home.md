@@ -284,3 +284,7 @@ Specifically, for Web UI back end services, it's good idea to set `maxLatency: 1
 
 ### `maxPending`
 This is the maximal number of requests to be handled at a time. With `maxPending` requests in process, an attempt to take another one ends with a `JobSource.OverflowError`.
+
+At any time:
+* `ws.pending` is the [Set](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set) of all [Jobs](https://github.com/do-/node-doix/wiki/Job) in progress;
+* `ws.capacity` is the number of requests possible to take (`Infinity` if `maxPending` is not set).
