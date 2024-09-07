@@ -10,8 +10,8 @@ First, as usual:
 npm init
 npm install doix-http
 ```
-### Set Up an Application
-Then, create a module implementing the necessary business logic. Make a directory, it's path will be referred as `root`. Place there a file `${root}/Echo.js`:
+### Writing Application Code
+Then, create a module implementing the necessary business logic. Make a directory, it's path will be referred as `root`. Place there a file named `${root}/Echo.js`:
 ```js
 module.exports = {
   getList: function () {
@@ -21,10 +21,10 @@ module.exports = {
 ```
 Here, `this` is an instance of `doix` [`Job`](https://github.com/do-/node-doix/wiki/Job), so `this.request` is the collection of all incoming parameters (loosely based on [PHP's `$_REQUEST`](https://www.php.net/manual/en/reserved.variables.request.php)).
 
-The method name `getList` here is determined by the default [naming conventions](https://github.com/do-/node-doix/wiki/NamingConventions). Feel free to to alter it as needed.
+The method name `getList` here is determined by the application's [naming conventions](https://github.com/do-/node-doix/wiki/NamingConventions). Feel free to to alter it as needed.
 
-### Start index.js
-In the directory where `npm init` was executed, create the file named `index.js` containing:
+### `index.js` Preamble
+In the directory where `npm init` was executed, place the file named `index.js` containing:
 ```js
 const root = '...', host = '127.0.0.1', port = 8000 // or read them from some config file
 
@@ -38,7 +38,7 @@ const app    = new Application ({modules: {dir: {root}}, logger})
 // now, the service...
 ```
 
-Creating a [winston](https://github.com/winstonjs/winston) logger is required here, as it's used to automatically [watch on everyhing](https://github.com/do-/node-events-to-winston) in 'doix'.
+Creating a [winston](https://github.com/winstonjs/winston) logger is required here, as `doix` uses it to automatically [watch on everyhing](https://github.com/do-/node-events-to-winston).
 
 ## Creating the Web Service
 Now, to make a simplest WS, append the next two lines to the `index.js`:
