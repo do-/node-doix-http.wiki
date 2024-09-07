@@ -10,8 +10,8 @@ First, as usual:
 npm init
 npm install doix-http
 ```
-### Writing Application Code
-Then, create a module implementing the necessary business logic. Make a directory, it's path will be referred as `root`. Place there a file named `${root}/Echo.js`:
+### Writing the Application Code
+Next, create a module that implements the necessary business logic. Make a directory, it's path will be referred as `root`. Put a file called `${root}/Echo.js` in there:
 ```js
 module.exports = {
   getList: function () {
@@ -21,10 +21,10 @@ module.exports = {
 ```
 Here, `this` is an instance of `doix` [`Job`](https://github.com/do-/node-doix/wiki/Job), so `this.request` is the collection of all incoming parameters (loosely based on [PHP's `$_REQUEST`](https://www.php.net/manual/en/reserved.variables.request.php)).
 
-The method name `getList` here is determined by the application's [naming conventions](https://github.com/do-/node-doix/wiki/NamingConventions). Feel free to to alter it as needed.
+The method name `getList` here is determined by the application's [naming conventions](https://github.com/do-/node-doix/wiki/NamingConventions). Feel free to change it if necessary.
 
 ### `index.js` Preamble
-In the directory where `npm init` was executed, place the file named `index.js` containing:
+In the directory where `npm init` was executed, place the file named `index.js` which contains:
 ```js
 const root = '...', host = '127.0.0.1', port = 8000 // or read them from some config file
 
@@ -38,10 +38,10 @@ const app    = new Application ({modules: {dir: {root}}, logger})
 // now, the service...
 ```
 
-Creating a [winston](https://github.com/winstonjs/winston) logger is required here, as `doix` uses it to automatically [watch on everyhing](https://github.com/do-/node-events-to-winston).
+Creating a [winston](https://github.com/winstonjs/winston) logger is required here, as `doix` uses it to automatically [watch on everything](https://github.com/do-/node-events-to-winston).
 
 ## Creating the Web Service
-Now, to make a simplest WS, append the next lines to the `index.js`:
+Now, append the following lines to the `index.js`:
 ### Standalone
 ```js
 // now, the service...
@@ -49,14 +49,14 @@ const ws  = new WebService (app, {name: 'ws', methods: ['GET', 'POST']})
 const srv = new http.Server ((_, res) => ws.process (res))
 srv.listen ({host, port})
 ```
-Start it up and check `http://127.0.0.1:8000/?type=echo`. The response body must be `{"type":"echo"}`. The `type` value refers to the module name (so, the file name `'Echo.js'`). Without it, you'll obtain the [500 Internal Server Error](https://developer.mozilla.org/ru/docs/Web/HTTP/Status/500).
+Run it and check `http://127.0.0.1:8000/?type=echo`. The response body must be `{"type":"echo"}`. The `type` value refers to the module name (so, the filename `'Echo.js'`). Without it, you'll get the [500 Internal Server Error](https://developer.mozilla.org/ru/docs/Web/HTTP/Status/500).
 
-Add some more search parameters (but `id`, `action` and `part`, as they [affect](https://github.com/do-/node-doix/wiki/NamingConventions) selecting the method), watch them appear in the response. Try some `POST` requests with valid JSON as body: that content will be merged with parameters read from the URL string.
+Add some more search parameters (but not `id`, `action` and `part`, as they [affect](https://github.com/do-/node-doix/wiki/NamingConventions) the choice of method), and watch them appear in the response. Try some `POST` requests with valid JSON as body: this content will be merged with the parameters read from the URL string.
 
 ### Plugged into a Router
 In the example above, the bare standard [http.Server](https://nodejs.org/docs/latest/api/http.html#class-httpserver) just feeds incoming [http.ServerResponse](https://nodejs.org/docs/latest/api/http.html#class-httpserverresponse) instances to the [`ws.process`](https://github.com/do-/node-doix-http/wiki/WebService#process-response) method. It basically works, but to further develop such code in a maintainable way, one absolutely need to add here at least some logging and error handling. Having multiple services with the same host:port, distinct by some conditions on the URL is, too, a must.
 
-There are lots of solutions to the issues listed above. Here, we'll stick with one of them, the [`HttpRouter`](https://github.com/do-/node-protocol-agnostic-router/wiki/HttpRouter), from a companion module to first install separately:
+There are lots of solutions to the above problems. Here, we'll stick with one of them, the [`HttpRouter`](https://github.com/do-/node-protocol-agnostic-router/wiki/HttpRouter), from a companion module to be installed separately first:
 
 ```sh
 npm install protocol-agnostic-router
@@ -75,10 +75,10 @@ router.add (new WebService (app, {name: 'ws', location: '/api-v1', methods: ['GE
 router.listen ()
 ```
 
-The same (easily replaced with another) winston logger will be used to track the router's lifecycle, including intercepted errors. Multiple virtual hosts can be added at once (not necessarily WebService instances, but everything capable of processing `response` objects).
+The same (easily replaceable) winston logger is used to track the life cycle of the router, including intercepted errors. Multiple virtual hosts can be added at once (not necessarily WebService instances, but anything capable of handling `response` objects).
 
 # Options Reference
-Having shown the very basic case of `WebService` somehow working, now we present the complete example of its constructor call with all possible options (most of which belong to either [JobSource](https://github.com/do-/node-doix/wiki/JobSource) or [HttpRequestContext](https://github.com/do-/node-http-server-tools/wiki)):
+Having shown the very basic case of `WebService` working somehow, we now present the complete example of its constructor call with all possible options (most of which belong to either [JobSource](https://github.com/do-/node-doix/wiki/JobSource) or [HttpRequestContext](https://github.com/do-/node-http-server-tools/wiki)):
 ```js
 const ws = new WebService (app, {
 
@@ -92,10 +92,10 @@ const ws = new WebService (app, {
 //      request     : {},
 //      getRequest  : http => {...http.pathParams, ...http.searchParams, ...http.bodyParams},
 //      parse       : str => JSON.parse (str),        // for .bodyParams
-//      keepBody    :       // when NOT to read it, e. g. function () {return this.path [0] === '~raw'},
+//      keepBody    :       // when NOT to read it, e.g. function () {return this.path [0] === '~raw'},
 //      maxBodySize : 10 * 1024 * 1024,
 //      pathBase    : 0,
-//      pathMapping :       // `path` => `pathParams`, e. g. ([type, id]) => ({type, id})
+//      pathMapping :       // `path` => `pathParams`, e.g. ([type, id]) => ({type, id})
 
 //      statusCode  : 200,
 //      contentType : 'application/json',
@@ -107,7 +107,7 @@ const ws = new WebService (app, {
 //        init:    [],
 //        start:   [],
 //        end:     [
-//          // e. g. async function () {this.result = this.result ?? {}}
+//          // e.g. async function () {this.result = this.result ?? {}}
 //        ],
 //        error:   [],
 //        finish:  [],
@@ -128,9 +128,9 @@ Here,
 * uncommented lines show mandatory parameters with sample values;
 * commented ones are for omittable options and:
   * explicit values (like for `maxBodySize`) show hardcoded defaults; 
-  * second comments with _e. g._ (see `pathMapping`) suggest some usable values where no default is set.
+  * second comments with _e.g._ (see `pathMapping`) suggest some usable values where no default is set.
 
-Next, each option is described individually.
+In the following, each option is described in detail.
 
 ## Core
 ### `name`
