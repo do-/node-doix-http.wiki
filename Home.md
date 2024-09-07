@@ -290,6 +290,8 @@ At any time:
 * `ws.capacity` is the number of requests possible to take (`Infinity` if `maxPending` is not set).
 
 ## Context Injection
+Each option in this section has a counterpart in [Application](https://github.com/do-/node-doix/wiki/Application). Application's defaults are inherited, only specific variables have to be set for each service.
+
 ### `globals`
 Entries of this object will be copied into `this` [Job](https://github.com/do-/node-doix/wiki/Job) instance upon its creation. For example,
 ```js
@@ -300,7 +302,7 @@ getList: async function () {
   return this.xsd.serialize ([])
 }
 ```
-makes `this.wsdl` available when executing each business method. As [Application](https://github.com/do-/node-doix/wiki/Application)'s `globals` are too applied, it worth mention here only variables specific for this service.
+makes `this.wsdl` available when executing each business method. 
 
 ### `generators`
 Similar to `globals`, this option contains no-arguments functions called to generate values for eponymous properties of `this`. Typically, they are used for one-off random values:
@@ -323,3 +325,6 @@ getList: async function () {
   return db.getArray ('SELECT * FROM my_table')
 }
 ```
+## Miscellanous
+### `logger`
+The [winston](https://github.com/winstonjs/winston) logger used to automatically [track](https://github.com/do-/node-events-to-winston) the WebService lifecycle. Defaults to one used by the hosting [Application](https://github.com/do-/node-doix/wiki/Application).
