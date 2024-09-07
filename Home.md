@@ -119,7 +119,7 @@ const ws = new WebService (app, {
 Here, 
 * lines commented out with explicit values (like for `maxBodySize`) show hardcoded defaults; 
 * lines commented with _e. g._ (see `pathMapping`) — optional parameters; 
-* uncommented ones are mandatory.
+* uncommented ones are for mandatory parameters with sample values.
 
 Hereafter, each option is described individually.
 
